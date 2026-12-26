@@ -23,30 +23,38 @@ const newsItems = [
   ...allNews.filter((n) => n.ended)
 ];
 const canBuy = (n) => !n.ended && n.link[0].startsWith('shop.html');
-const newsMeta = (n) => `<p class="news-meta"><span class="tag${n.ended ? ' tag-done' : ''}">${n.ended ? '活動已結束' : n.type}</span><time datetime="${n.date.replaceAll('.', '-')}">${n.date}</time></p>`;
+// showType：全文視窗才標示分類；列表的區塊標題已經有分類，不重複寫
+const newsMeta = (n, showType) => `<p class="news-meta">${n.ended || showType ? `<span class="tag${n.ended ? ' tag-done' : ''}">${n.ended ? '活動已結束' : n.type}</span>` : ''}<time datetime="${n.date.replaceAll('.', '-')}">${n.date}</time></p>`;
 
 newsTabs.innerHTML = ['', ...newsTypes].map((type) =>
   `<button type="button" data-type="${type}" aria-pressed="${type === ''}">${type || '全部'}</button>`).join('');
 
-newsList.innerHTML = newsItems.map((n) => `
-  <article class="news-item" data-type="${n.type}">
+const newsCard = (n) => `
+  <article class="news-item">
     <div class="news-pic">${newsPicture(n)}
       ${canBuy(n) ? `<a class="btn news-buy" href="${n.link[0]}" aria-label="立即選購：${n.title}">立即選購</a>` : ''}
     </div>
     ${newsMeta(n)}
-    <h3>${n.title}</h3>
+    <h4>${n.title}</h4>
     ${n.until ? `<p class="news-until">${n.until}</p>` : ''}
     <p>${n.summary}</p>
     <a class="news-more" href="#${n.id}" aria-haspopup="dialog" aria-label="閱讀更多：${n.title}">閱讀更多</a>
-  </article>`).join('');
+  </article>`;
+
+// 三個分類各自一個區塊，上方是次標
+newsList.innerHTML = newsTypes.map((type, i) => `
+  <section class="news-group" data-type="${type}" aria-labelledby="news-group-${i}">
+    <h3 id="news-group-${i}">${type}</h3>
+    <div class="news-grid">${newsItems.filter((n) => n.type === type).map(newsCard).join('')}</div>
+  </section>`).join('');
 
 // 切換分類
 newsTabs.addEventListener('click', (event) => {
   const tab = event.target.closest('[data-type]');
   if (!tab) return;
   newsTabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === tab)));
-  newsList.querySelectorAll('.news-item').forEach((item) => {
-    item.hidden = tab.dataset.type !== '' && item.dataset.type !== tab.dataset.type;
+  newsList.querySelectorAll('.news-group').forEach((group) => {
+    group.hidden = tab.dataset.type !== '' && group.dataset.type !== tab.dataset.type;
   });
 });
 
@@ -61,7 +69,7 @@ function showNews() {
   document.querySelector('#news-content').innerHTML = `
     <div class="news-pic">${newsPicture(news)}</div>
     <div class="news-text">
-      ${newsMeta(news)}
+      ${newsMeta(news, true)}
       <h2 id="news-dialog-title">${news.title}</h2>
       ${news.until ? `<p class="news-until">${news.until}</p>` : ''}
       ${news.ended ? '<p><strong>這個活動已經結束，謝謝大家的支持。</strong></p>' : ''}

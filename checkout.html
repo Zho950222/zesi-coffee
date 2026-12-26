@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>結帳｜澤思咖啡 ZESI Coffee Roasters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ===== 共用導覽列（開始） ===== -->
+  <div class="top-bar">
+    <div class="marquee">
+      <div class="marquee-track">
+        <ul class="marquee-group"><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li></ul>
+        <ul class="marquee-group" aria-hidden="true"><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li></ul>
+      </div>
+    </div>
+    <button class="marquee-toggle" type="button" aria-pressed="false" aria-label="暫停跑馬燈"></button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="images/logo-dark.png" alt="澤思咖啡 ZESI Coffee Roasters" width="1075" height="453">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <div class="header-icons">
+        <a href="shop.html#search" aria-label="搜尋商品"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 21 21"/></svg></a>
+        <a href="member.html" aria-label="會員專區"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4.5 21v-3a4 4 0 0 1 4-4h7a4 4 0 0 1 4 4v3Z"/></svg></a>
+        <a class="header-cart" href="shop.html#cart" aria-label="購物車"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h3l2.5 12h10.5l2.5-9H6"/><circle cx="9.5" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span class="cart-badge" id="cart-count" hidden>0</span></a>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="主選單">
+        <ul class="nav-list">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於澤思</a></li>
+          <li><a href="products.html">產品導覽</a></li>
+          <li class="has-mega">
+            <a href="shop.html">線上商店</a>
+            <div class="mega">
+              <div class="mega-list">
+                <p class="mega-title">線上商店</p>
+                <ul>
+                  <li><a href="shop.html?category=all">全部商品</a></li>
+                  <li><a href="shop.html?category=new">新品上市</a></li>
+                  <li><a href="shop.html?category=blend">配方豆</a></li>
+                  <li><a href="shop.html?category=single">單品豆</a></li>
+                </ul>
+              </div>
+              <a class="mega-tile" href="shop.html?category=popular">
+                <img class="mega-img" src="images/menu-popular.webp" alt="" width="800" height="534" loading="lazy">
+                <span class="mega-label">人氣咖啡豆</span>
+              </a>
+              <a class="mega-tile" href="shop.html?category=blend">
+                <img class="mega-img" src="images/menu-blend.webp" alt="" width="800" height="534" loading="lazy">
+                <span class="mega-label">配方豆</span>
+              </a>
+              <a class="mega-tile" href="shop.html?category=single">
+                <img class="mega-img" src="images/menu-single.webp" alt="" width="800" height="534" loading="lazy">
+                <span class="mega-label">單品豆</span>
+              </a>
+            </div>
+          </li>
+          <li><a href="stores.html">門市據點</a></li>
+          <li><a href="news.html">最新消息</a></li>
+          <li><a href="member.html">會員專區</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== 共用導覽列（結束） ===== -->
+
+  <main id="main">
+    <!-- 結帳（展示版：不收款、不送出，也不儲存姓名、電話、地址；互動在 js/checkout.js） -->
+    <section class="section" id="checkout-page" aria-labelledby="checkout-title" hidden>
+      <div class="container">
+        <h1 id="checkout-title">結帳</h1>
+        <div class="checkout-layout">
+          <form class="checkout-form" id="checkout-form" novalidate>
+            <fieldset>
+              <legend>取貨方式</legend>
+              <label class="check-option"><input type="radio" name="delivery" value="home" checked><span>宅配到府<small>運費 100 元<span data-offer="shipping">，滿 2000 元免運費</span></small></span></label>
+              <label class="check-option"><input type="radio" name="delivery" value="store"><span>門市自取<small>免運費</small></span></label>
+            </fieldset>
+            <fieldset>
+              <legend>收件資料</legend>
+              <div class="form-field">
+                <label for="k-name">姓名</label>
+                <input type="text" maxlength="30" autocomplete="off" id="k-name" required aria-describedby="k-name-error" data-empty="請填寫姓名">
+                <p class="form-error" id="k-name-error"></p>
+              </div>
+              <div class="form-field">
+                <label for="k-phone">電話</label>
+                <input type="tel" maxlength="20" placeholder="0912-345-678" autocomplete="off" id="k-phone" required aria-describedby="k-phone-error" data-empty="請填寫電話">
+                <p class="form-error" id="k-phone-error"></p>
+              </div>
+              <div class="form-field" id="field-address">
+                <label for="k-address">地址</label>
+                <input type="text" maxlength="100" autocomplete="off" id="k-address" required aria-describedby="k-address-error" data-empty="請填寫地址">
+                <p class="form-error" id="k-address-error"></p>
+              </div>
+              <div class="form-field" id="field-store" hidden>
+                <label for="k-store">取貨門市</label>
+                <select id="k-store" required aria-describedby="k-store-error" data-empty="請選擇取貨門市"><option value="">請選擇門市</option></select>
+                <p class="form-error" id="k-store-error"></p>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>付款方式</legend>
+              <label class="check-option"><input type="radio" name="payment" value="card" checked><span>信用卡<small>不需要填寫卡號</small></span></label>
+              <label class="check-option"><input type="radio" name="payment" value="mobile"><span>行動支付<small>用手機付款</small></span></label>
+              <label class="check-option"><input type="radio" name="payment" value="later"><span>取貨時付款<small>收到咖啡豆時再付款</small></span></label>
+            </fieldset>
+          </form>
+
+          <aside class="checkout-side" aria-labelledby="checkout-side-title">
+            <div class="checkout-side-head">
+              <h2 id="checkout-side-title">訂單內容</h2>
+              <a href="shop.html#cart">修改購物車</a>
+            </div>
+            <div class="order-body" id="checkout-detail" aria-live="polite"></div>
+            <button class="btn btn-primary" type="submit" form="checkout-form" id="checkout-submit" disabled>送出訂單</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 購物車沒有商品時 -->
+    <section class="section" id="checkout-empty" hidden>
+      <div class="container">
+        <h1>結帳</h1>
+        <div class="member-empty">
+          <p>購物車是空的，先挑一包喜歡的咖啡豆吧。</p>
+          <a class="btn btn-primary" href="shop.html">前往線上商店</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 送出後顯示 -->
+    <section class="section" id="checkout-done" hidden>
+      <div class="container checkout-done">
+        <h1 id="done-title" tabindex="-1">謝謝你的訂購</h1>
+        <p>訂單編號</p>
+        <p class="done-id" id="done-id"></p>
+        <p>此為專題展示，不會實際扣款，也不會寄出商品。</p>
+        <div class="btn-group btn-group-center">
+          <a class="btn btn-primary" id="done-link" href="order.html">查看這筆訂單</a>
+          <a class="btn btn-outline" href="shop.html">繼續選購</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 共用頁尾（開始） ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="images/logo-dark.png" alt="澤思咖啡 ZESI Coffee Roasters" width="1075" height="453">
+      </a>
+      <nav aria-label="頁尾選單">
+        <h2 class="footer-title">網站導覽</h2>
+        <ul class="footer-list footer-menu">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於澤思</a></li>
+          <li><a href="products.html">產品導覽</a></li>
+          <li><a href="shop.html">線上商店</a></li>
+          <li><a href="stores.html">門市據點</a></li>
+          <li><a href="news.html">最新消息</a></li>
+          <li><a href="member.html">會員專區</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">聯絡資訊（虛構）</h2>
+        <address class="footer-contact">
+          高雄市岡山區岡山路 10 號<br>
+          電話：(07) 622-1234<br>
+          Email：sales@zesi.com.tw
+        </address>
+      </div>
+      <div>
+        <h2 class="footer-title">追蹤我們</h2>
+        <ul class="footer-list">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">LINE</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>本網站為學校課程專題之虛構品牌，與現實中任何同名企業無關。</p>
+    </div>
+  </footer>
+  <!-- ===== 共用頁尾（結束） ===== -->
+
+  <script src="js/promo.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

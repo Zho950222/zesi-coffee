@@ -19,6 +19,7 @@ function checkInput(input) {
   let message = '';
   if (!value) message = input.dataset.empty;
   else if (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) message = '信箱格式不正確，例如 name@example.com';
+  else if (input.type === 'tel' && !/^0\d{8,9}$/.test(value.replace(/[\s()-]/g, ''))) message = '電話格式不正確，例如 0912-345-678';
   else if (input.minLength > 0 && input.value.length < input.minLength) message = `密碼至少要 ${input.minLength} 個字`;
   else if (input.dataset.same && input.value !== pick(`#${input.dataset.same}`).value) message = '兩次輸入的密碼不一樣';
   pick(`#${input.id}-error`).textContent = message;

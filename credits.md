@@ -13,6 +13,7 @@
 | images/about-cup.webp（四周霧化、調亮調暖） | 關於澤思：品牌故事 | Boshoku | https://unsplash.com/photos/I2ym5vP0PfA |
 | images/news-happy-new-year.webp（裁切、調亮） | 最新消息：新年活動 | Vika Fleysher | https://unsplash.com/photos/Ng33qklRk-g |
 | images/news-sale.webp（四周補寬背景） | 最新消息：16 款咖啡豆與優惠 | Tamanna Rumee | https://unsplash.com/photos/R4viFLEqOWU |
+| images/news-cupping.webp | 最新消息：四款淺焙單品豆 | Rene Porter | https://unsplash.com/photos/person-mixing-black-coffee-7RYrEvbqFM8 |
 | images/store-gangshan.webp | 門市據點：高雄店外觀（裁切，修掉原店家招牌） | Skyler Smith | https://unsplash.com/photos/7S62Ck3qbow |
 | images/store-gangshan-inside.webp | 門市據點：高雄店店內 | Petr Sevcovic | https://unsplash.com/photos/qE1jxYXiwOA |
 | images/store-tainan.webp | 門市據點：台南店外觀 | Kevin Yudhistira Alloni | https://unsplash.com/photos/NORTGK4DomM |

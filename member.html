@@ -125,6 +125,16 @@
                 <p class="form-error" id="r-email-error"></p>
               </div>
               <div class="form-field">
+                <label for="r-phone">電話</label>
+                <input id="r-phone" type="tel" required aria-describedby="r-phone-error" data-empty="請填寫電話" maxlength="20" placeholder="0912-345-678" autocomplete="off">
+                <p class="form-error" id="r-phone-error"></p>
+              </div>
+              <div class="form-field">
+                <label for="r-address">地址</label>
+                <input id="r-address" type="text" required aria-describedby="r-address-error" data-empty="請填寫地址" maxlength="100" autocomplete="off">
+                <p class="form-error" id="r-address-error"></p>
+              </div>
+              <div class="form-field">
                 <label for="r-password">密碼（至少 8 個字）</label>
                 <input id="r-password" type="password" required aria-describedby="r-password-error" data-empty="請設定密碼" minlength="8" maxlength="40" autocomplete="new-password">
                 <p class="form-error" id="r-password-error"></p>
@@ -147,7 +157,10 @@
             <div><dt>生日月</dt><dd>生日當月，點數 2 倍</dd></div>
             <div><dt>訂單紀錄</dt><dd>隨時查看，喜歡的咖啡豆一鍵再買</dd></div>
           </dl>
-          <button class="btn btn-outline" type="button" id="member-demo">用示範會員看看</button>
+          <div class="btn-group">
+            <button class="btn btn-outline" type="button" id="member-demo">用示範會員看看</button>
+            <a class="btn btn-outline" href="order.html">訂單查詢</a>
+          </div>
         </aside>
       </div>
     </section>

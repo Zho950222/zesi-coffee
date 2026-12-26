@@ -1,23 +1,11 @@
 /* 澤思咖啡｜線上商店：篩選、排序、購物車（展示版） */
-// 優惠活動（內容與截止日在 js/promo.js，到期會自動停止）
-const FREE_SHIPPING = activeOffer('shipping')?.amount ?? 0;   // 滿額免運費
-const DISCOUNT = activeOffer('discount') ?? { packs: 0 };     // 滿 3 包，全部咖啡豆 8 折
-const GIFT = activeOffer('gift') ?? { packs: 0 };             // 每滿 9 包另外送 1 包，不影響金額
+// 價格、研磨度、優惠與購物車的計算在 js/cart.js
 const $ = (selector) => document.querySelector(selector);
-const money = (value) => `NT$ ${value.toLocaleString('en-US')}`;
 const typeName = { blend: '配方豆', single: '單品豆' };
 const category = new URLSearchParams(location.search).get('category') || 'all';
 
 // 右側選單的數量上限
 const MAX_QTY = 20;
-
-// 研磨度選項（要改文字，改這裡就好；第一個是預設）
-const GRINDS = {
-  whole: '全豆',
-  coarse: '粗研磨（法式濾壓）',
-  medium: '中研磨（手沖、濾滴）',
-  fine: '細研磨（義式濃縮）'
-};
 
 // 篩選面板的項目：[顯示文字, 判斷條件]，商品數量會自動計算
 const FILTERS = {
@@ -100,31 +88,23 @@ function renderProducts() {
     </article>`).join('');
 }
 
-// 購物車（只存在自己的瀏覽器，不含個資）
-let cart = {};
-try { cart = JSON.parse(localStorage.getItem('zesi-cart')) || {}; } catch (error) { cart = {}; }
-
-// 同一款豆子的不同研磨度分開記錄：全豆是「a1」，其他是「a1|medium」
-const cartKey = (id, grind) => (grind === 'whole' ? id : `${id}|${grind}`);
+// 購物車
+let cart = readSaved('zesi-cart', {});
 
 function renderCart() {
-  const items = PRODUCTS.flatMap((p) => Object.keys(GRINDS)
-    .map((grind) => ({ ...p, key: cartKey(p.id, grind), grindName: GRINDS[grind] })))
-    .filter((p) => cart[p.key] > 0);
-  const count = items.reduce((sum, p) => sum + cart[p.key], 0);
-  const subtotal = items.reduce((sum, p) => sum + p.price * cart[p.key], 0);
-  const hasDiscount = DISCOUNT.packs > 0 && count >= DISCOUNT.packs;
-  const total = hasDiscount ? Math.round(subtotal * DISCOUNT.rate) : subtotal;
-  const gifts = GIFT.packs > 0 ? Math.floor(count / GIFT.packs) : 0;
+  const { items, count, subtotal, hasDiscount, total, gifts } = cartSummary(cart);
   $('#cart-count').textContent = count;
   $('#cart-count').hidden = count === 0;
   $('#cart-items').innerHTML = items.length ? items.map((p) => `
     <li class="cart-item">
-      <span>${p.name}　半磅 (227G)<br><span class="cart-grind">${p.grindName}</span><br><span class="card-price">${money(p.price * cart[p.key])}</span></span>
+      <span class="cart-info">${p.name}　半磅 (227G)
+        <select class="cart-grind-select" data-id="${p.id}" data-key="${p.key}" aria-label="${p.name} 的研磨度">${Object.entries(GRINDS).map(([value, text]) =>
+    `<option value="${value}"${value === p.grind ? ' selected' : ''}>${text}</option>`).join('')}</select>
+        <span class="card-price">${money(p.price * p.qty)}</span></span>
       <span class="cart-qty">
-        <button type="button" data-change="-1" data-key="${p.key}" aria-label="減少 ${p.name} ${p.grindName}">−</button>
-        <span>${cart[p.key]}</span>
-        <button type="button" data-change="1" data-key="${p.key}" aria-label="增加 ${p.name} ${p.grindName}">＋</button>
+        <button type="button" data-change="-1" data-key="${p.key}" aria-label="減少 ${p.name} ${GRINDS[p.grind]}">−</button>
+        <span>${p.qty}</span>
+        <button type="button" data-change="1" data-key="${p.key}" aria-label="增加 ${p.name} ${GRINDS[p.grind]}">＋</button>
       </span>
     </li>`).join('') + (gifts ? `
     <li class="cart-item cart-gift">
@@ -142,13 +122,26 @@ function renderCart() {
   if (GIFT.packs > 0 && (hasDiscount || (DISCOUNT.packs === 0 && count))) hints.push(`再買 ${GIFT.packs - (count % GIFT.packs)} 包，${gifts ? '多' : '就'}送 1 包`);
   if (FREE_SHIPPING > 0) hints.push(total >= FREE_SHIPPING ? '已達免運費門檻' : `再買 ${money(FREE_SHIPPING - total)} 就免運費`);
   $('#cart-hints').innerHTML = hints.map((text) => `<li>${text}</li>`).join('');
-  try { localStorage.setItem('zesi-cart', JSON.stringify(cart)); } catch (error) { /* 無法儲存時略過 */ }
+  $('#cart-checkout').hidden = count === 0;
+  save('zesi-cart', cart);
 }
 
 function changeQty(key, amount) {
   cart[key] = Math.max(0, (cart[key] || 0) + amount);
   renderCart();
 }
+
+// 在購物車裡改研磨度；如果已經有同款同研磨度，數量會加在一起
+$('#cart-items').addEventListener('change', (event) => {
+  const select = event.target.closest('.cart-grind-select');
+  if (!select) return;
+  const { id, key } = select.dataset;
+  const newKey = cartKey(id, select.value);
+  cart[newKey] = (cart[newKey] || 0) + cart[key];
+  delete cart[key];
+  renderCart();
+  $(`.cart-grind-select[data-key="${newKey}"]`).focus();
+});
 
 // 右側選單：選研磨度與數量，再加入購物車
 const picker = $('#picker');
@@ -285,6 +278,8 @@ $('#filter-clear').addEventListener('click', () => {
 
 // 從產品導覽點咖啡豆名稱進來時，直接找出那一款
 $('#search').value = new URLSearchParams(location.search).get('q') || '';
+// 按上一頁回來時，重新讀取購物車（可能已經結帳）
+window.addEventListener('pageshow', (event) => { if (event.persisted) { cart = readSaved('zesi-cart', {}); renderCart(); } });
 renderProducts();
 renderCart();
 handleHash();
