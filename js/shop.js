@@ -1,5 +1,8 @@
 /* 澤思咖啡｜線上商店：篩選、排序、購物車（展示版） */
 const FREE_SHIPPING = 2000;
+// 優惠活動（要改包數或折扣，改這裡就好；活動結束把包數改成 0 就會停止）
+const DISCOUNT = { packs: 3, rate: 0.8, label: '買 3 包打 8 折' };   // 滿 3 包，全部咖啡豆 8 折
+const GIFT = { packs: 9, label: '買 9 包送 1 包' };                  // 每滿 9 包另外送 1 包，不影響金額
 const $ = (selector) => document.querySelector(selector);
 const money = (value) => `NT$ ${value.toLocaleString('en-US')}`;
 const typeName = { blend: '配方豆', single: '單品豆' };
@@ -113,7 +116,10 @@ function renderCart() {
     .map((grind) => ({ ...p, key: cartKey(p.id, grind), grindName: GRINDS[grind] })))
     .filter((p) => cart[p.key] > 0);
   const count = items.reduce((sum, p) => sum + cart[p.key], 0);
-  const total = items.reduce((sum, p) => sum + p.price * cart[p.key], 0);
+  const subtotal = items.reduce((sum, p) => sum + p.price * cart[p.key], 0);
+  const hasDiscount = DISCOUNT.packs > 0 && count >= DISCOUNT.packs;
+  const total = hasDiscount ? Math.round(subtotal * DISCOUNT.rate) : subtotal;
+  const gifts = GIFT.packs > 0 ? Math.floor(count / GIFT.packs) : 0;
   $('#cart-count').textContent = count;
   $('#cart-count').hidden = count === 0;
   $('#cart-items').innerHTML = items.length ? items.map((p) => `
@@ -124,10 +130,22 @@ function renderCart() {
         <span>${cart[p.key]}</span>
         <button type="button" data-change="1" data-key="${p.key}" aria-label="增加 ${p.name} ${p.grindName}">＋</button>
       </span>
-    </li>`).join('') : '<li>購物車是空的</li>';
+    </li>`).join('') + (gifts ? `
+    <li class="cart-item cart-gift">
+      <span>贈品：咖啡豆　半磅 (227G)<br><span class="cart-grind">${GIFT.label}，另外贈送</span><br><span class="card-price">免費</span></span>
+      <span class="cart-gift-qty">${gifts} 包</span>
+    </li>` : '') : '<li>購物車是空的</li>';
+  $('#cart-subtotal').textContent = money(subtotal);
+  $('#cart-discount-row').hidden = !hasDiscount;
+  $('#cart-discount-name').textContent = DISCOUNT.label;
+  $('#cart-discount').textContent = `− ${money(subtotal - total)}`;
   $('#cart-total').textContent = money(total);
-  $('#cart-shipping').textContent = total >= FREE_SHIPPING
-    ? '已達免運費門檻' : `再買 ${money(FREE_SHIPPING - total)} 就免運費`;
+  // 提示：還差多少可以享有優惠、贈品與免運費
+  const hints = [];
+  if (count && DISCOUNT.packs > 0 && !hasDiscount) hints.push(`再買 ${DISCOUNT.packs - count} 包，全部打 8 折`);
+  if (hasDiscount && GIFT.packs > 0) hints.push(`再買 ${GIFT.packs - (count % GIFT.packs)} 包，${gifts ? '多' : '就'}送 1 包`);
+  hints.push(total >= FREE_SHIPPING ? '已達免運費門檻' : `再買 ${money(FREE_SHIPPING - total)} 就免運費`);
+  $('#cart-hints').innerHTML = hints.map((text) => `<li>${text}</li>`).join('');
   try { localStorage.setItem('zesi-cart', JSON.stringify(cart)); } catch (error) { /* 無法儲存時略過 */ }
 }
 

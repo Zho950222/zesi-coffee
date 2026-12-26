@@ -6,7 +6,7 @@ const newsTypes = ['活動公告', '新品上市', '媒體報導'];
 
 // 圖片：有照片就放照片，沒有照片就把咖啡袋排在一起
 const newsPicture = (n) => n.image
-  ? `<img class="news-photo" src="${n.image[0]}" alt="${n.image[1]}" loading="lazy">`
+  ? `<img class="news-photo" src="${n.image[0]}" alt="${n.image[1]}"${n.image[2] ? ` style="object-position:${n.image[2]}"` : ''} loading="lazy">`
   : `<span class="news-bags stage-${BAG_COLORS[n.bags[0]]}">${n.bags.map((id) =>
     `<img src="images/bags/${id}.webp" alt="${PRODUCTS.find((p) => p.id === id).name} 咖啡袋" width="600" height="903" loading="lazy">`).join('')}</span>`;
 const newsMeta = (n) => `<p class="news-meta"><span class="tag">${n.type}</span><time datetime="${n.date.replaceAll('.', '-')}">${n.date}</time></p>`;
@@ -16,11 +16,13 @@ newsTabs.innerHTML = ['', ...newsTypes].map((type) =>
 
 newsList.innerHTML = NEWS.map((n) => `
   <article class="news-item" data-type="${n.type}">
-    <div class="news-pic">${newsPicture(n)}</div>
+    <div class="news-pic">${newsPicture(n)}
+      ${n.link[0].startsWith('shop.html') ? `<a class="btn news-buy" href="${n.link[0]}" aria-label="立即選購：${n.title}">立即選購</a>` : ''}
+    </div>
     ${newsMeta(n)}
     <h3>${n.title}</h3>
     <p>${n.summary}</p>
-    <a href="#${n.id}" aria-haspopup="dialog" aria-label="閱讀更多：${n.title}">閱讀更多</a>
+    <a class="news-more" href="#${n.id}" aria-haspopup="dialog" aria-label="閱讀更多：${n.title}">閱讀更多</a>
   </article>`).join('');
 
 // 切換分類
@@ -32,6 +34,10 @@ newsTabs.addEventListener('click', (event) => {
     item.hidden = tab.dataset.type !== '' && item.dataset.type !== tab.dataset.type;
   });
 });
+
+// 記住是不是用滑鼠點開的：滑鼠點開的，關閉後不顯示外框（用鍵盤操作時保留）
+let openedByMouse = false;
+newsList.addEventListener('click', (event) => { openedByMouse = event.detail > 0; });
 
 // 依網址 # 後面的代號開啟全文，所以首頁可以直接連到某一則消息
 function showNews() {
@@ -56,5 +62,6 @@ newsDialog.addEventListener('click', (event) => {
   if (event.target === newsDialog || event.target.closest('#news-close')) newsDialog.close();
 });
 newsDialog.addEventListener('close', () => {
+  if (openedByMouse) document.activeElement.blur();
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
 });

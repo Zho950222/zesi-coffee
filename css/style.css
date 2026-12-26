@@ -105,12 +105,12 @@ a:hover { color: var(--color-earth); }
   cursor: pointer;
   transition: background-color 0.25s, color 0.25s, border-color 0.25s;
 }
-.btn-primary { background: var(--color-forest); color: var(--color-cream); }
-.btn-outline { background: transparent; border-color: var(--color-earth); color: var(--color-earth); }
-.btn-primary:hover, .btn-outline:hover {
-  background: var(--color-caramel);
-  border-color: var(--color-caramel);
-  color: var(--color-roast);
+/* 全站按鈕統一：平常是透明底、黑框、黑字，游標移上去變成黑底白字 */
+.btn-primary, .btn-outline { background: transparent; border-color: var(--color-earth); color: var(--color-earth); }
+.btn:hover {
+  background: var(--color-roast);
+  border-color: var(--color-roast);
+  color: var(--color-cream);
 }
 
 .tag {
@@ -417,7 +417,6 @@ a:hover { color: var(--color-earth); }
 }
 .bag-info strong { font-size: 1.1rem; }
 .bag-info .btn { margin-top: 6px; border-color: var(--color-cream); color: var(--color-cream); }
-.bag-info .btn:hover { border-color: var(--color-caramel); color: var(--color-roast); }
 .bag-info :focus-visible { outline-color: var(--color-cream); }
 .bag-stage:hover .bag-info, .bag-stage:focus-within .bag-info { opacity: 1; visibility: visible; }
 
@@ -487,9 +486,9 @@ img.mega-img { width: 100%; height: 220px; object-fit: cover; }
 .hero-text { position: relative; z-index: 1; padding-block: 48px; color: var(--color-cream); }
 .hero-text h1 { margin: 0 0 8px; color: var(--color-cream); }
 .hero-sub { font-family: var(--font-latin); letter-spacing: 0.08em; }
-.hero-btn { background: var(--color-cream); color: var(--color-roast); }
+.hero-btn { background: var(--color-cream); border-color: var(--color-roast); color: var(--color-roast); }
 .hero-btn-outline { background: transparent; border-color: var(--color-cream); color: var(--color-cream); }
-.hero-btn:hover { background: var(--color-caramel); border-color: var(--color-caramel); color: var(--color-roast); }
+.hero-btn:hover { background: var(--color-roast); border-color: var(--color-cream); color: var(--color-cream); }
 .hero :focus-visible { outline-color: var(--color-caramel); }
 
 .split { display: grid; gap: 32px; align-items: center; }
@@ -704,6 +703,14 @@ section[aria-labelledby="story-title"] .section-title { text-align: left; }
 .bag-info strong { font-size: 1.35rem; }
 .bag-info .btn { margin-top: 10px; }
 .cart-grind { font-size: 0.875rem; }
+/* 購物車金額與優惠 */
+.cart-sum { margin: 0 0 12px; }
+.cart-sum div { display: flex; justify-content: space-between; gap: 16px; padding-block: 4px; }
+.cart-sum div[hidden] { display: none; }
+.cart-sum dd { margin: 0; font-weight: 600; white-space: nowrap; }
+.cart-sum .cart-sum-total { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--color-line); font-size: 1.25rem; font-weight: 600; }
+.cart-gift { margin-top: 4px; padding-inline: 12px; background: color-mix(in srgb, var(--color-caramel) 18%, var(--color-cream)); }
+.cart-gift-qty { flex: none; font-size: 1.125rem; font-weight: 600; }
 
 /* ---------- 線上商店：右側選單（研磨度與數量） ---------- */
 :root { --color-white: #FFFFFF; }
@@ -920,11 +927,17 @@ section[aria-labelledby="story-title"] .section-title { text-align: left; }
 .news-meta time { font-family: var(--font-latin); }
 .news-item h3 { margin: 0 0 8px; font-size: 1.25rem; }
 .news-item > p:not(.news-meta) { margin: 0 0 8px; }
-.news-item > a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-earth); font-weight: 500; }
+/* 圖片裡的「立即選購」按鈕 */
+.news-item .news-pic { position: relative; }
+.news-item .news-bags { padding-bottom: 60px; }
+.news-item .news-bags img { height: 88%; }
+.news-buy { position: absolute; z-index: 1; left: 50%; bottom: 14px; transform: translateX(-50%); background: var(--color-cream); border-color: var(--color-roast); color: var(--color-roast); white-space: nowrap; box-shadow: 0 4px 14px color-mix(in srgb, var(--color-roast) 35%, transparent); }
+.news-buy:hover { background: var(--color-roast); color: var(--color-cream); }
+.news-more { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-earth); font-weight: 500; }
 /* 整張卡片都可以點 */
-.news-item > a::after { content: ""; position: absolute; inset: 0; }
-.news-item > a:focus-visible { outline: none; }
-.news-item:has(> a:focus-visible) { outline: 3px solid var(--color-caramel); outline-offset: 6px; }
+.news-more::after { content: ""; position: absolute; inset: 0; }
+.news-more:focus-visible { outline: none; }
+.news-item:has(.news-more:focus-visible) { outline: 3px solid var(--color-caramel); outline-offset: 6px; }
 @media (max-width: 639px) { #news-tabs { column-gap: 14px; } #news-tabs button { letter-spacing: 0.02em; } }
 @media (min-width: 640px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) { .news-grid { grid-template-columns: repeat(3, 1fr); } }

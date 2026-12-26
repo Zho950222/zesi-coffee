@@ -16,8 +16,8 @@
   <div class="top-bar">
     <div class="marquee">
       <div class="marquee-track">
-        <ul class="marquee-group"><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li></ul>
-        <ul class="marquee-group" aria-hidden="true"><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li></ul>
+        <ul class="marquee-group"><li>滿 2000 元免運費</li><li>新年前訂購買9包送1包</li><li>滿 2000 元免運費</li><li>新年前訂購買9包送1包</li></ul>
+        <ul class="marquee-group" aria-hidden="true"><li>滿 2000 元免運費</li><li>新年前訂購買9包送1包</li><li>滿 2000 元免運費</li><li>新年前訂購買9包送1包</li></ul>
       </div>
     </div>
     <button class="marquee-toggle" type="button" aria-pressed="false" aria-label="暫停跑馬燈"></button>
@@ -184,8 +184,12 @@
     <dialog class="cart" id="cart" aria-labelledby="cart-title">
       <h2 id="cart-title">購物車</h2>
       <ul id="cart-items"></ul>
-      <p>小計：<strong id="cart-total"></strong></p>
-      <p id="cart-shipping"></p>
+      <dl class="cart-sum">
+        <div><dt>小計</dt><dd id="cart-subtotal"></dd></div>
+        <div id="cart-discount-row" hidden><dt id="cart-discount-name"></dt><dd id="cart-discount"></dd></div>
+        <div class="cart-sum-total"><dt>合計</dt><dd id="cart-total"></dd></div>
+      </dl>
+      <ul class="cart-hints" id="cart-hints"></ul>
       <button class="btn btn-primary" id="cart-close" type="button">繼續選購</button>
     </dialog>
   </main>
