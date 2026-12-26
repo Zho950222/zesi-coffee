@@ -144,7 +144,7 @@ zesi-coffee/
 | images/hero.jpg | 首頁主視覺（日後加影片時作為 poster） |
 | images/story.jpg | 首頁品牌精神配圖 |
 | images/roasting.jpg | 首頁門市入口配圖 |
-| images/menu-beans.jpg | 下拉選單「人氣咖啡豆」圖 |
+| images/menu-beans.jpg | 下拉選單「人氣咖啡豆」圖、聯絡我們頁首大圖 |
 | （待補，例如 videos/hero.mp4） | 首頁影片背景 |
 
 - 圖片尚未準備好時，AI 請使用明確標示的佔位圖路徑（例如 `images/placeholder.jpg`），並告訴我需要補哪些圖
@@ -171,7 +171,7 @@ zesi-coffee/
 - [ ] stores.html 門市據點
 - [ ] news.html 最新消息
 - [ ] member.html 會員專區（展示版）
-- [ ] contact.html 聯絡我們
+- [x] contact.html 聯絡我們
 - [ ] 全站響應式、無障礙與載入速度檢查
 - [ ] 使用者測試（3～5 位同學）與紀錄
 - [ ] 正式發布與繳交（倉庫網址＋網站網址）
@@ -181,7 +181,10 @@ zesi-coffee/
 - 咖啡袋用亮色（紅、金、藍、粉、綠、黃、白、黑）；商品卡仿 Verve 的簡潔排法：統一淡米灰底、無外框，顏色只在袋子上
 
 - shop.html：商品資料在 js/data.js，互動在 js/shop.js；包裝圖在 images/bags/（素色袋，上方為 LOGO 三行抬頭（ZESI、COFFEE ROASTERS、澤思咖啡），中央貼中文分格標籤（單品咖啡豆或配方咖啡豆／產地與品名同字級／處理法或烘焙度／風味／分類），每款一色，圖檔名對應商品 id），不使用其他品牌的包裝設計
+- shop.html 按「加入購物車」會滑出右側選單（.picker）選研磨度與數量，商品圖上的明細只放說明（使用者要求字不要小）
+- shop.html 研磨度（參考 Verve）：全豆／粗／中／細研磨，下拉選單樣式仿 Verve（.grind-select，白底用 --color-white），「有什麼不同？」會跳出說明視窗（.grind-guide，8 種沖煮器具，圖示為自行繪製的 SVG），選項在 js/shop.js 的 GRINDS；購物車把不同研磨度分開記錄（全豆為「a1」，其他為「a1|medium」）
 - 結帳頁與訂單查詢尚未製作
+- contact.html：表單互動在 js/contact.js（只檢查欄位，不送出、不儲存）；表單樣式 .form-field、.form-error、.form-notice 可給會員頁與結帳頁共用；問答用 .faq-item（details／summary）
 
 - 品牌名稱已定案為 ZESI Coffee Roasters／澤思咖啡（曾考慮 VERVE、Zest Coffee，因與現實品牌名稱相近而放棄）
 - 商店採展示版；網站採純靜態、發布於 GitHub Pages

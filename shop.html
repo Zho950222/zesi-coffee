@@ -107,12 +107,93 @@
         <div class="grid grid-3" id="product-list"></div>
       </div>
     </section>
+    <!-- 右側選單：按「加入購物車」後選研磨度與數量（互動在 js/shop.js） -->
+    <dialog class="picker" id="picker" aria-labelledby="picker-title">
+      <button class="picker-close" type="button" data-close aria-label="關閉選單">✕</button>
+      <div class="picker-product">
+        <img id="picker-img" alt="" width="600" height="903">
+        <div>
+          <h2 id="picker-title"></h2>
+          <p id="picker-note"></p>
+          <p class="card-price" id="picker-price"></p>
+        </div>
+      </div>
+      <form id="picker-form">
+        <div class="grind-head">
+          <span class="picker-label" id="grind-label">研磨度</span>
+          <button class="grind-help-btn" type="button" id="grind-help-btn" aria-haspopup="dialog">有什麼不同？</button>
+        </div>
+        <!-- 下拉選單：按一下展開，選好自動收合 -->
+        <div class="grind-select" id="grind-select">
+          <button class="grind-toggle" type="button" id="grind-toggle" aria-expanded="false" aria-controls="picker-grinds" aria-labelledby="grind-label grind-current"><span id="grind-current"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+          <div class="grind-options" id="picker-grinds" role="radiogroup" aria-labelledby="grind-label" hidden></div>
+        </div>
+        <div class="picker-row">
+          <span class="picker-label">數量</span>
+          <span class="qty-pick">
+            <button type="button" data-step="-1" aria-label="減少數量">−</button>
+            <output id="picker-qty" aria-live="polite">1</output>
+            <button type="button" data-step="1" aria-label="增加數量">＋</button>
+          </span>
+        </div>
+        <div class="picker-row"><span class="picker-label">小計</span><strong id="picker-total"></strong></div>
+        <button class="btn btn-primary" type="submit">加入購物車</button>
+      </form>
+      <div id="picker-done" hidden>
+        <h3 id="picker-done-title" tabindex="-1">已加入購物車 ✓</h3>
+        <p id="picker-summary"></p>
+        <button class="btn btn-primary" id="picker-cart" type="button">查看購物車</button>
+        <button class="btn btn-outline" type="button" data-close>繼續選購</button>
+      </div>
+    </dialog>
+
+    <!-- 研磨度說明視窗：按「有什麼不同？」開啟 -->
+    <dialog class="grind-guide" id="grind-guide" aria-labelledby="grind-guide-title">
+      <button class="picker-close" type="button" id="grind-guide-close" aria-label="關閉說明">✕</button>
+      <h2 id="grind-guide-title">研磨度怎麼選</h2>
+      <p>依照你的沖煮器具，挑選適合的研磨度</p>
+      <ul>
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="9" width="48" height="15" rx="2"/><path d="M12 24v27M52 24v27M7 51h50v6H7zM25 24h14v5H25zM39 27h9M32 29v5M25 38h14v4a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM39 40h2a2 2 0 0 1 0 5h-3M14 16h10"/><circle cx="46" cy="16.5" r="3.5"/></svg>
+          <span><strong>義式咖啡機</strong>細研磨</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 10h38l-12 22H22zM18 14l7 14M29 14v14M40 14l-7 14M46 14h5a5 5 0 0 1 0 10h-9M16 32h26v4H16zM19 36v14a7 7 0 0 0 7 7h6a7 7 0 0 0 7-7V36M19 46h20"/></svg>
+          <span><strong>手沖濾杯</strong>中研磨</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 11h20l3 20H19zM22 11l-7 4 5 9M20 11q12-6 24 0M32 8V4M19 31h26v5H19zM19 36l-5 21h36l-5-21M26 36l-2 21M38 36l2 21M43 15h10v13"/></svg>
+          <span><strong>摩卡壺</strong>細研磨</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 8h44v9H8zM8 17v36M18 17v36M6 53h50v5H6zM26 17h20l-4 9H30zM28 32h18l3 7v10a4 4 0 0 1-4 4H29a4 4 0 0 1-4-4V39zM49 38h6v9h-6M25 43h24"/></svg>
+          <span><strong>美式咖啡機</strong>中研磨</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 5h18M26 5v11M38 5v11M23 16h18v30H23zM23 25h18M16 46h32M22 46v7h20v-7M27 53v4M32 53v4M37 53v4M36 32h5M36 38h5"/></svg>
+          <span><strong>愛樂壓</strong>細研磨</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 5h24M20 5v10a10 10 0 0 0 20 0V5M20 13h20M28 25v9M32 25v9M22 40h16M10 58h44M50 58V29H34M46 29h8"/><circle cx="30" cy="43" r="10"/></svg>
+          <span><strong>虹吸壺</strong>中研磨</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 18h28M19 18v39h24V18M20 18q1-6 11-6t11 6M31 12V5M27 5h8M31 18v17M19 35h24M19 39h24M43 24h9v22h-9M17 57h28"/></svg>
+          <span><strong>法式濾壓壺</strong>粗研磨</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 18h34l-5 40H19zM16 29h30M34 29l6-24h8"/><path d="m22 34 8-2 2 8-8 2zM34 38l7 3-3 7-7-3zM23 46l7 1-1 7-7-1z"/></svg>
+          <span><strong>冷萃咖啡</strong>粗研磨</span>
+        </li>
+      </ul>
+      <p>家裡有磨豆機，可以選「全豆」，要喝之前再磨。</p>
+    </dialog>
+
     <dialog class="cart" id="cart" aria-labelledby="cart-title">
       <h2 id="cart-title">購物車</h2>
       <ul id="cart-items"></ul>
       <p>小計：<strong id="cart-total"></strong></p>
       <p id="cart-shipping"></p>
-      <p>此為專題展示，不會實際扣款。結帳頁製作中。</p>
       <button class="btn btn-primary" id="cart-close" type="button">繼續選購</button>
     </dialog>
   </main>

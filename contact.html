@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>聯絡我們｜澤思咖啡 ZESI Coffee Roasters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ===== 共用導覽列（開始） ===== -->
+  <div class="top-bar">
+    <div class="marquee">
+      <div class="marquee-track">
+        <ul class="marquee-group"><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li></ul>
+        <ul class="marquee-group" aria-hidden="true"><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li></ul>
+      </div>
+    </div>
+    <button class="marquee-toggle" type="button" aria-pressed="false" aria-label="暫停跑馬燈"></button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="images/logo-dark.png" alt="澤思咖啡 ZESI Coffee Roasters" width="1075" height="453">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <div class="header-icons">
+        <a href="shop.html#search" aria-label="搜尋商品"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 21 21"/></svg></a>
+        <a href="member.html" aria-label="會員專區"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4.5 21v-3a4 4 0 0 1 4-4h7a4 4 0 0 1 4 4v3Z"/></svg></a>
+        <a class="header-cart" href="shop.html#cart" aria-label="購物車"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h3l2.5 12h10.5l2.5-9H6"/><circle cx="9.5" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span class="cart-badge" id="cart-count" hidden>0</span></a>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="主選單">
+        <ul class="nav-list">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於澤思</a></li>
+          <li><a href="products.html">產品導覽</a></li>
+          <li class="has-mega">
+            <a href="shop.html">線上商店</a>
+            <div class="mega">
+              <div class="mega-list">
+                <p class="mega-title">線上商店</p>
+                <ul>
+                  <li><a href="shop.html?category=all">全部商品</a></li>
+                  <li><a href="shop.html?category=new">新品上市</a></li>
+                  <li><a href="shop.html?category=beans">咖啡豆</a></li>
+                  <li><a href="shop.html?category=drip">掛耳包</a></li>
+                  <li><a href="shop.html?category=drink">即飲系列</a></li>
+                  <li><a href="shop.html?category=gift">禮盒專區</a></li>
+                </ul>
+              </div>
+              <a class="mega-tile" href="shop.html?category=beans">
+                <img class="mega-img" src="images/menu-beans.jpg" alt="" width="640" height="427" loading="lazy">
+                <span class="mega-label">人氣咖啡豆</span>
+              </a>
+              <a class="mega-tile" href="shop.html?category=drip">
+                <span class="mega-img"></span>
+                <span class="mega-label">掛耳包</span>
+              </a>
+              <a class="mega-tile" href="shop.html?category=gift">
+                <span class="mega-img"></span>
+                <span class="mega-label">精選禮盒</span>
+              </a>
+            </div>
+          </li>
+          <li><a href="stores.html">門市據點</a></li>
+          <li><a href="news.html">最新消息</a></li>
+          <li><a href="member.html">會員專區</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== 共用導覽列（結束） ===== -->
+
+  <main id="main">
+    <section class="hero hero-short" aria-labelledby="contact-title">
+      <img class="hero-img" src="images/menu-beans.jpg" alt="麻布袋裡裝滿烘好的咖啡豆" width="1920" height="1280" fetchpriority="high">
+      <div class="container hero-text">
+        <h1 id="contact-title">聯絡我們</h1>
+        <p class="hero-sub">Contact Us</p>
+      </div>
+    </section>
+
+    <!-- 線上表單（展示版：檢查與感謝訊息在 js/contact.js，不會送出或儲存資料） -->
+    <section class="section" id="form" aria-labelledby="form-title">
+      <div class="container contact-layout">
+        <div>
+          <h2 id="form-title">寫信給我們</h2>
+          <p>想問咖啡豆、訂購或合作的事，都可以留言給我們。</p>
+          <dl class="spirit">
+            <div><dt>地址</dt><dd>高雄市岡山區岡山路 10 號</dd></div>
+            <div><dt>電話</dt><dd>(07) 622-1234</dd></div>
+            <div><dt>信箱</dt><dd>sales@zesi.com.tw</dd></div>
+          </dl>
+          <p><a href="#faq">先看看常見問題</a></p>
+        </div>
+
+        <div>
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-field">
+              <label for="c-name">姓名（必填）</label>
+              <input id="c-name" type="text" maxlength="30" required aria-describedby="c-name-error" data-empty="請填寫姓名">
+              <p class="form-error" id="c-name-error"></p>
+            </div>
+            <div class="form-field">
+              <label for="c-email">電子信箱（必填）</label>
+              <input id="c-email" type="email" maxlength="80" placeholder="name@example.com" required aria-describedby="c-email-error" data-empty="請填寫電子信箱">
+              <p class="form-error" id="c-email-error"></p>
+            </div>
+            <div class="form-field">
+              <label for="c-topic">想詢問的事（必填）</label>
+              <select id="c-topic" required aria-describedby="c-topic-error" data-empty="請選擇想詢問的事">
+                <option value="">請選擇</option>
+                <option>咖啡豆與沖煮</option>
+                <option>訂購與運費</option>
+                <option>企業採購與商務洽談</option>
+                <option>其他</option>
+              </select>
+              <p class="form-error" id="c-topic-error"></p>
+            </div>
+            <div class="form-field">
+              <label for="c-message">留言內容（必填）</label>
+              <textarea id="c-message" rows="6" maxlength="500" required aria-describedby="c-message-error c-message-hint" data-empty="請填寫留言內容"></textarea>
+              <p class="form-error" id="c-message-error"></p>
+              <p class="form-hint" id="c-message-hint">最多 500 字</p>
+            </div>
+            <!-- 按鈕由 js/contact.js 啟用，避免程式還沒載入就送出 -->
+            <button class="btn btn-primary" type="submit" disabled>送出留言</button>
+          </form>
+
+          <!-- 送出後顯示的感謝訊息 -->
+          <div class="form-thanks" id="contact-thanks" tabindex="-1" hidden>
+            <h3>謝謝你的留言</h3>
+            <p>表單填寫完成。此為專題展示，內容沒有送出，也不會有人回覆。</p>
+            <button class="btn btn-outline" type="button" id="contact-again">再寫一則</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 企業採購與商務洽談（虛構內容） -->
+    <section class="section section-tint" id="business" aria-labelledby="business-title">
+      <div class="container">
+        <h2 id="business-title">企業採購與商務洽談</h2>
+        <p>留言時請寫下用途、預估數量和希望的日期，方便我們了解需求。</p>
+        <div class="grid grid-3 business-grid">
+          <article class="news-card"><h3>辦公室咖啡</h3><p>依照同事的口味和每月用量，討論適合的豆款。</p></article>
+          <article class="news-card"><h3>店家用豆</h3><p>餐廳、咖啡店或選物店想使用、販售澤思的咖啡豆，歡迎洽談。</p></article>
+          <article class="news-card"><h3>活動與送禮</h3><p>會議、活動或節慶送禮，可以先告訴我們人數與預算。</p></article>
+        </div>
+        <a class="btn btn-primary" href="#form" id="business-btn">填寫洽談需求</a>
+      </div>
+    </section>
+
+    <!-- 常見問題：點問題展開答案 -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 id="faq-title">常見問題</h2>
+        <div class="faq-group">
+          <h3>選購咖啡豆</h3>
+          <div>
+            <details class="faq-item" open>
+              <summary>第一次買，該選哪一款？</summary>
+              <div class="faq-answer"><p>喜歡順口、每天都能喝的味道，可以從中焙的配方豆開始，例如「晨曦」。喜歡明亮的花果香，可以試試淺焙的單品豆。</p><p>想慢慢比較，請到<a href="products.html">產品導覽</a>，用產地、烘焙度和風味來挑選。</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>配方豆和單品豆有什麼不同？</summary>
+              <div class="faq-answer"><p>配方豆混合不同的咖啡豆，味道平衡，適合日常飲用。單品豆來自單一產地，更能喝出當地的風味特色。</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>有低咖啡因的選擇嗎？</summary>
+              <div class="faq-answer"><p>有，可以選「秘境瑞士水無咖啡因」。無咖啡因咖啡仍可能含有極少量咖啡因，對咖啡因敏感的人請留意。</p></div>
+            </details>
+          </div>
+        </div>
+        <div class="faq-group">
+          <h3>沖煮與保存</h3>
+          <div>
+            <details class="faq-item">
+              <summary>收到咖啡豆後，可以馬上喝嗎？</summary>
+              <div class="faq-answer"><p>可以喝，不過建議從烘焙日算起，靜置 10–14 天，香氣與風味會更細緻。</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>咖啡豆要怎麼保存？</summary>
+              <div class="faq-answer"><p>請密封後放在陰涼乾燥的地方，避開陽光、高溫和潮濕。要喝之前再磨豆，香氣比較不會散掉。</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>不同烘焙度適合怎麼沖？</summary>
+              <div class="faq-answer"><p>淺焙適合手沖、冰滴；中焙適合手沖、法式濾壓；深焙適合義式濃縮、法式濾壓。這是建議，也可以依自己的喜好調整。</p></div>
+            </details>
+          </div>
+        </div>
+        <div class="faq-group">
+          <h3>訂購與運費</h3>
+          <div>
+            <details class="faq-item">
+              <summary>運費怎麼計算？</summary>
+              <div class="faq-answer"><p>單筆訂單滿 2000 元免運費。購物車會顯示還差多少金額。</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>一包咖啡豆有多重？</summary>
+              <div class="faq-answer"><p>每包都是半磅 (227G)，方便趁新鮮喝完。</p></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 共用頁尾（開始） ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="images/logo-light.png" alt="澤思咖啡 ZESI Coffee Roasters" width="1075" height="453">
+      </a>
+      <nav aria-label="頁尾選單">
+        <h2 class="footer-title">網站導覽</h2>
+        <ul class="footer-list footer-menu">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於澤思</a></li>
+          <li><a href="products.html">產品導覽</a></li>
+          <li><a href="shop.html">線上商店</a></li>
+          <li><a href="stores.html">門市據點</a></li>
+          <li><a href="news.html">最新消息</a></li>
+          <li><a href="member.html">會員專區</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">聯絡資訊（虛構）</h2>
+        <address class="footer-contact">
+          高雄市岡山區岡山路 10 號<br>
+          電話：(07) 622-1234<br>
+          Email：sales@zesi.com.tw
+        </address>
+      </div>
+      <div>
+        <h2 class="footer-title">追蹤我們</h2>
+        <ul class="footer-list">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">LINE</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>本網站為學校課程專題之虛構品牌，與現實中任何同名企業無關。</p>
+    </div>
+  </footer>
+  <!-- ===== 共用頁尾（結束） ===== -->
+
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
