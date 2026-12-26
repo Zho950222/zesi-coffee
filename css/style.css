@@ -19,6 +19,8 @@
   --bag-white: #F6F4F0;
   --bag-black: #262524;
   --color-olive: #666D57;
+  --color-popular: #C42226;   /* 人氣文字，同人氣圖示 */
+  --color-new: #1B6E33;       /* 新品文字，比新品圖示深，在米色背景上才清楚 */
 
   /* 由主色調出的淡色 */
   --color-line: color-mix(in srgb, var(--color-earth) 22%, transparent);
@@ -632,19 +634,49 @@ section[aria-labelledby="story-title"] .section-title { text-align: left; }
 #story-title { margin-top: 1.4em; }
 
 /* ---------- 產品導覽 ---------- */
-.guide-filters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: end; margin: 24px 0 16px; }
-.guide-filters label { display: grid; gap: 4px; font-size: 0.875rem; }
-.guide-filters select { min-height: 44px; width: 100%; padding: 0 12px; font: inherit; font-size: 1rem; background: var(--color-cream); color: var(--color-roast); border: 1px solid var(--color-roast); border-radius: 4px; }
-.guide-filters .btn { grid-column: 1 / -1; }
-.guide-count { margin-bottom: 24px; }
-.guide-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 16px; margin-bottom: 40px; }
-.guide-pic { display: flex; justify-content: center; padding: 20px; background: color-mix(in srgb, var(--color-roast) 6%, var(--color-cream)); }
-.guide-pic img { width: 100%; max-width: 190px; height: auto; }
-.guide-card h3 { margin: 12px 0 8px; font-size: 1.1rem; }
-.guide-card dl { margin: 0; font-size: 0.9rem; }
-.guide-card dl div { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid var(--color-line); }
-.guide-card dt { flex: none; width: 3.5em; font-weight: 500; }
-.guide-card dd { margin: 0; }
+/* 咖啡豆明細表：手機每款兩三行，電腦每款固定一行 */
+.guide-table[hidden] { display: none; }
+.guide-table { width: 100%; margin-bottom: 40px; border-collapse: collapse; text-align: left; }
+/* 表格裡的字全部同樣大小；只有區塊標題較大 */
+.guide-table th, .guide-table td { font-size: 1rem; font-weight: 400; }
+.guide-table tbody { display: block; }
+.guide-table .guide-group th { padding: 20px 0 6px; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600; }
+.guide-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.guide-group { display: block; border-bottom: 2px solid var(--color-roast); }
+.guide-row { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; column-gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--color-line); }
+.guide-row th a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 6px; }
+.guide-row:hover th a, .guide-row th a:focus-visible { text-decoration-color: var(--color-caramel); }
+.guide-row td { padding: 0; }
+.guide-row .g-price { grid-column: 4; grid-row: 1; white-space: nowrap; }
+.guide-row .g-flavor { grid-column: 1 / -1; grid-row: 2; }
+.guide-row .g-origin, .guide-row .g-roast, .guide-row .g-mouth { grid-row: 3; }
+.guide-row .g-origin { grid-column: 1 / -1; }
+.guide-row .g-roast, .guide-row .g-mouth { display: none; }
+.guide-row .g-origin::after { content: attr(data-more); }   /* 手機：產地｜烘焙度｜口感 排成一行 */
+.guide-row .g-tag:empty { display: none; }
+.is-popular { color: var(--color-popular); }
+.is-new { color: var(--color-new); }
+@media (min-width: 1024px) {
+  .guide-table { table-layout: fixed; }
+  .guide-table tbody { display: table-row-group; }
+  .guide-group, .guide-row { display: table-row; border-bottom: 0; }
+  .guide-table .guide-group th { padding: 24px 0 0; }
+  .guide-head { display: table-row; position: static; width: auto; height: auto; clip-path: none; }
+  .guide-head th { padding: 6px 12px 6px 0; border-bottom: 2px solid var(--color-roast); font-weight: 600; }
+  .guide-row th, .guide-row td { display: table-cell; height: 42px; padding: 0 12px 0 0; border-bottom: 1px solid var(--color-line); vertical-align: middle; white-space: nowrap; }
+  .guide-row .g-roast, .guide-row .g-mouth, .guide-row .g-tag:empty { display: table-cell; }
+  .guide-row .g-tag, .guide-head th:first-child { padding-right: 0; }
+  .guide-row .g-origin::after { content: none; }
+  .guide-head th:last-child, .guide-row .g-price { padding-right: 0; text-align: right; }
+  .guide-row:hover { background: color-mix(in srgb, var(--color-caramel) 12%, var(--color-cream)); }
+  .guide-table .c-tag { width: 44px; }   /* 人氣、新品放第一行，緊鄰名稱 */
+  .guide-table .c-name { width: 19%; }
+  .guide-table .c-origin { width: 12%; }
+  .guide-table .c-roast { width: 9%; }
+  .guide-table .c-flavor { width: 25%; }
+  .guide-table .c-mouth { width: 18%; }
+  .filter-panel.filter-panel-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
 .roast-scale { display: grid; gap: 12px; margin: 24px 0 0; padding: 0; list-style: none; }
 .roast-scale li { display: grid; gap: 4px; padding: 14px 16px; border-left: 16px solid; background: var(--color-cream); }
 .roast-light { border-color: color-mix(in srgb, var(--color-caramel) 60%, var(--color-cream)); }
@@ -656,11 +688,7 @@ section[aria-labelledby="story-title"] .section-title { text-align: left; }
 .wheel-name { font-size: 18px; font-weight: 700; }
 .wheel-ex { font-size: 13px; }
 @media (min-width: 768px) {
-  .guide-filters { grid-template-columns: repeat(4, 1fr) auto; }
-  .guide-filters .btn { grid-column: auto; }
-  .guide-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
 }
-@media (min-width: 1280px) { .guide-grid { grid-template-columns: repeat(4, 1fr); } }
 
 /* ---------- 聯絡我們 ---------- */
 .contact-layout { display: grid; gap: 40px; }
@@ -928,11 +956,6 @@ section[aria-labelledby="story-title"] .section-title { text-align: left; }
 .news-item h3 { margin: 0 0 8px; font-size: 1.25rem; }
 .news-item > p:not(.news-meta) { margin: 0 0 8px; }
 .news-until { font-weight: 600; }
-.offer-card { display: flex; flex-direction: column; align-items: flex-start; }
-.offer-card .btn { margin-top: auto; }
-.offer-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin: 12px 0 8px; }
-.offer-head h3 { margin: 0; }
-.offer-head .news-until { font-size: 0.95rem; }
 /* 圖片裡的「立即選購」按鈕 */
 .news-item .news-pic { position: relative; }
 .news-item .news-bags { padding-bottom: 60px; }

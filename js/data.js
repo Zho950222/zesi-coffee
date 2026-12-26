@@ -20,6 +20,10 @@ const PRODUCTS = [
 ].map(([id, name, type, origin, area, roast, notes, price]) =>
   ({ id, name, type, origin, area, roast, notes, price }));
 
+// 人氣、新品的商品編號（線上商店與產品導覽共用，改這裡就好）
+const POPULAR = ['a1', 'a2', 's5'];
+const NEW_ITEMS = ['s1', 's2', 's3', 's4'];
+
 // 每款的袋色（顏色定義在 style.css）
 const BAG_COLORS = { a1: 'mint', a2: 'lavender', a3: 'white', a4: 'pink', a5: 'gold', a6: 'orange', a7: 'butter', s1: 'sky', s2: 'coral', s3: 'sky', s4: 'coral', s5: 'sky', s6: 'coral', s7: 'coral', s8: 'coral', s9: 'sky' };
 
@@ -87,12 +91,12 @@ const NEWS = [
     link: ['shop.html', '前往線上商店']
   },
   {
-    id: 'sixteen-beans', type: '新品上市', date: '2026.12.20', title: '16 款咖啡豆登場，買3包打8折', offer: 'discount',
-    after: { title: '16 款咖啡豆登場', bags: ['a1', 's1', 's2'] },
+    id: 'sixteen-beans', type: '活動公告', date: '2026.12.20', title: '16 款咖啡豆登場，買3包打8折', offer: 'discount',
+    after: { type: '新品上市', title: '16 款咖啡豆登場', bags: ['a1', 's1', 's2'] },
     image: ['images/news-sale.webp', '紅色背景上的彩色 SALE 字樣與黃色購物袋'],
     summary: '7 款配方豆與 9 款單品豆，找到你的日常風味。',
     text: ['澤思的 16 款咖啡豆全部上架了，包含 7 款配方豆和 9 款單品豆。', '配方豆順口均衡，適合每天喝；單品豆能喝到產地的特色，有花香、果香，也有蜂蜜般的甜感。', '不知道怎麼選，可以先從人氣商品「星辰」和「晨曦」開始。'],
-    offerText: '購買 3 包咖啡豆享 8 折優惠。',
+    offerText: '購買 3 包咖啡豆享 8 折優惠，不同款可以一起算。',
     link: ['shop.html?category=all', '看全部咖啡豆']
   },
   {
@@ -110,10 +114,10 @@ const NEWS = [
     link: ['shop.html?category=new', '看新品']
   },
   {
-    id: 'free-shipping', type: '活動公告', date: '2026.12.01', title: '滿 2000 元免運費',
+    id: 'free-shipping', type: '活動公告', offer: 'shipping', date: '2026.12.01', title: '滿 2000 元免運費',
     image: ['images/story2-warm.jpg', '手捧著剛烘好的咖啡豆'],
     summary: '線上商店單筆訂單滿 2000 元，運費由我們負擔。',
-    text: ['線上商店單筆訂單滿 2000 元，就享免運費。', '把商品加入購物車後，畫面會顯示還差多少金額，方便你湊單。'],
+    text: ['線上商店單筆訂單折扣後滿 2000 元，就享免運費。', '把商品加入購物車後，畫面會顯示還差多少金額，方便你湊單。'],
     link: ['shop.html', '前往線上商店']
   },
   {

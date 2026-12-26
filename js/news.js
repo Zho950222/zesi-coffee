@@ -4,28 +4,24 @@ const newsList = document.querySelector('#news-list');
 const newsDialog = document.querySelector('#news-dialog');
 const newsTypes = ['活動公告', '新品上市', '媒體報導'];
 
-// 優惠活動專區：只列出還沒到期的；全部結束時整區不顯示
-const offers = OFFERS.filter((offer) => activeOffer(offer.id));
-document.querySelector('#offers').hidden = offers.length === 0;
-document.querySelector('#offer-list').innerHTML = offers.map((offer) => `
-  <article class="news-card offer-card">
-    <div class="offer-head"><h3>${offer.title}</h3><span class="news-until">${offerUntil(offer)}</span></div>
-    <p>${offer.text}</p>
-    <a class="btn btn-outline" href="shop.html" aria-label="立即選購：${offer.title}">立即選購</a>
-  </article>`).join('');
-
 // 圖片：有照片就放照片，沒有照片就把咖啡袋排在一起
 const newsPicture = (n) => n.image
   ? `<img class="news-photo" src="${n.image[0]}" alt="${n.image[1]}"${n.image[2] ? ` style="object-position:${n.image[2]}"` : ''} loading="lazy">`
   : `<span class="news-bags stage-${BAG_COLORS[n.bags[0]]}">${n.bags.map((id) =>
     `<img src="images/bags/${id}.webp" alt="${PRODUCTS.find((p) => p.id === id).name} 咖啡袋" width="600" height="903" loading="lazy">`).join('')}</span>`;
 // 套用優惠狀態：進行中加上期限；結束後換成 after 的內容，或標示「活動已結束」
-const newsItems = NEWS.map((n) => {
+const allNews = NEWS.map((n) => {
   if (!n.offer) return n;
   const offer = activeOffer(n.offer);
-  if (offer) return { ...n, until: offerUntil(offer), text: n.offerText ? [n.offerText, ...n.text] : n.text };
+  if (offer) return { ...n, order: OFFERS.indexOf(offer), until: offerUntil(offer), text: n.offerText ? [n.offerText, ...n.text] : n.text };
   return n.after ? { ...n, image: null, ...n.after } : { ...n, ended: true };
 });
+// 排列：進行中的優惠最前面（照 js/promo.js 的順序）→ 其他消息 → 已結束的活動
+const newsItems = [
+  ...allNews.filter((n) => n.until).sort((a, b) => a.order - b.order),
+  ...allNews.filter((n) => !n.until && !n.ended),
+  ...allNews.filter((n) => n.ended)
+];
 const canBuy = (n) => !n.ended && n.link[0].startsWith('shop.html');
 const newsMeta = (n) => `<p class="news-meta"><span class="tag${n.ended ? ' tag-done' : ''}">${n.ended ? '活動已結束' : n.type}</span><time datetime="${n.date.replaceAll('.', '-')}">${n.date}</time></p>`;
 

@@ -18,10 +18,6 @@ const GRINDS = {
   medium: '中研磨（手沖、濾滴）',
   fine: '細研磨（義式濃縮）'
 };
-// 標示「人氣」圖示的商品編號
-const POPULAR = ['a1', 'a2', 's5'];
-// 標示「新品」圖示的商品編號
-const NEW_ITEMS = ['s1', 's2', 's3', 's4'];
 
 // 篩選面板的項目：[顯示文字, 判斷條件]，商品數量會自動計算
 const FILTERS = {
@@ -287,6 +283,8 @@ $('#filter-clear').addEventListener('click', () => {
   $('#filter-toggle').focus();
 });
 
+// 從產品導覽點咖啡豆名稱進來時，直接找出那一款
+$('#search').value = new URLSearchParams(location.search).get('q') || '';
 renderProducts();
 renderCart();
 handleHash();

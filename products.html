@@ -88,19 +88,27 @@
       </div>
     </section>
 
-    <!-- 咖啡豆介紹與篩選（卡片由 js/products.js 依 js/data.js 產生） -->
+    <!-- 咖啡豆明細表與篩選（由 js/products.js 依 js/data.js 產生；包裝圖片放在線上商店） -->
     <section class="section" aria-labelledby="beans-title">
       <div class="container">
         <h2 id="beans-title">認識咖啡豆</h2>
-        <form class="guide-filters" id="guide-filters">
-          <label for="g-origin">產地<select id="g-origin"><option value="">全部</option></select></label>
-          <label for="g-roast">烘焙度<select id="g-roast"><option value="">全部</option><option value="淺焙">淺焙</option><option value="中焙">中焙</option><option value="深焙">深焙</option></select></label>
-          <label for="g-flavor">風味<select id="g-flavor"><option value="">全部</option><option value="果香">果香</option><option value="花香茶感">花香茶感</option><option value="蜜糖甜感">蜜糖甜感</option><option value="堅果可可">堅果可可</option></select></label>
-          <label for="g-type">品項類型<select id="g-type"><option value="">全部</option><option value="blend">配方豆</option><option value="single">單品豆</option></select></label>
-          <button type="reset" class="btn btn-outline">清除篩選</button>
-        </form>
-        <p class="guide-count" id="guide-count" aria-live="polite"></p>
-        <div class="guide-grid" id="guide-list"></div>
+        <p>勾選條件，馬上比較 16 款咖啡豆。</p>
+        <!-- 篩選面板：和線上商店相同，勾選項目由 js/products.js 產生 -->
+        <div class="shop-toolbar">
+          <button class="filter-toggle" type="button" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7M15 6h6M3 12h2M10 12h11M3 18h9M17 18h4"/><circle cx="12.5" cy="6" r="2.5"/><circle cx="7.5" cy="12" r="2.5"/><circle cx="14.5" cy="18" r="2.5"/></svg><span>篩選<span id="filter-active"></span></span></button>
+          <input type="search" id="search" placeholder="搜尋咖啡豆或風味" aria-label="搜尋咖啡豆或風味">
+          <button class="filter-close" type="button" id="filter-close" aria-label="收起篩選" hidden>✕</button>
+        </div>
+        <div class="filter-panel filter-panel-5" id="filter-panel" hidden></div>
+        <div class="shop-status">
+          <p id="guide-count" role="status"></p>
+          <button class="filter-clear" type="button" id="filter-clear" hidden>清除篩選</button>
+          <label class="shop-sort">排序：<select id="sort"><option value="">精選</option><option value="low">價格低到高</option><option value="high">價格高到低</option></select></label>
+        </div>
+        <table class="guide-table" aria-labelledby="beans-title">
+          <colgroup><col class="c-tag"><col class="c-name"><col class="c-origin"><col class="c-roast"><col class="c-flavor"><col class="c-mouth"><col class="c-price"></colgroup>
+          <tbody id="guide-list"></tbody>
+        </table>
         <p class="text-center"><a class="btn btn-primary" href="shop.html">到線上商店選購</a></p>
       </div>
     </section>
@@ -111,9 +119,9 @@
         <div>
           <h2 id="roast-title">烘焙度與風味</h2>
           <ol class="roast-scale">
-            <li class="roast-light"><strong>淺焙</strong><span>酸香明亮，花果香清楚，適合手沖。</span></li>
-            <li class="roast-medium"><strong>中焙</strong><span>酸甜平衡，口感圓潤，日常好入口。</span></li>
-            <li class="roast-dark"><strong>深焙</strong><span>苦甜厚實，巧克力香濃，適合加牛奶。</span></li>
+            <li class="roast-light"><strong>淺焙</strong><span>酸香明亮，花果香清楚。適合手沖、冰滴。</span></li>
+            <li class="roast-medium"><strong>中焙</strong><span>酸甜平衡，口感圓潤，日常好入口。適合手沖、法式濾壓。</span></li>
+            <li class="roast-dark"><strong>深焙</strong><span>苦甜厚實，巧克力香濃。適合義式濃縮、法式濾壓，也適合加牛奶。</span></li>
           </ol>
         </div>
         <svg class="wheel" viewBox="0 0 400 400" role="img" aria-label="風味輪：果香、花香茶感、蜜糖甜感、堅果可可四大類"><path d="M200.0 10.0 A190 190 0 0 1 390.0 200.0 L272.0 200.0 A72 72 0 0 0 200.0 128.0Z" style="fill:var(--bag-coral)"/><text x="293.3" y="102.7" class="wheel-name">果香</text><text x="293.3" y="124.7" class="wheel-ex">莓果・柑橘</text><path d="M390.0 200.0 A190 190 0 0 1 200.0 390.0 L200.0 272.0 A72 72 0 0 0 272.0 200.0Z" style="fill:var(--bag-lavender)"/><text x="293.3" y="289.3" class="wheel-name">花香茶感</text><text x="293.3" y="311.3" class="wheel-ex">茉莉・紅茶</text><path d="M200.0 390.0 A190 190 0 0 1 10.0 200.0 L128.0 200.0 A72 72 0 0 0 200.0 272.0Z" style="fill:var(--bag-gold)"/><text x="106.7" y="289.3" class="wheel-name">蜜糖甜感</text><text x="106.7" y="311.3" class="wheel-ex">蜂蜜・黑糖</text><path d="M10.0 200.0 A190 190 0 0 1 200.0 10.0 L200.0 128.0 A72 72 0 0 0 128.0 200.0Z" style="fill:var(--bag-orange)"/><text x="106.7" y="102.7" class="wheel-name">堅果可可</text><text x="106.7" y="124.7" class="wheel-ex">榛果・巧克力</text><text x="200" y="206" class="wheel-name">風味輪</text></svg>
