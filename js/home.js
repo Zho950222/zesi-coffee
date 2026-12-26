@@ -12,7 +12,15 @@
     return `
       <li class="home-card">
         <a href="shop.html">
-          <span class="home-bag"><img src="images/bags/${p.id}.webp" alt="${p.name} 咖啡袋" width="600" height="903" loading="lazy">${['a1', 'a2'].includes(id) ? '<img class="badge-popular" src="images/badge-popular.svg" alt="人氣商品" width="200" height="200">' : ''}</span>
+          <span class="home-bag stage-${BAG_COLORS[p.id]}"><img src="images/bags/${p.id}.webp" alt="${p.name} 咖啡袋" width="600" height="903" loading="lazy">${['a1', 'a2'].includes(id) ? '<img class="badge-popular" src="images/badge-popular.svg" alt="人氣商品" width="200" height="200">' : ''}
+            <span class="bag-info" aria-hidden="true">
+              <strong>${p.name}</strong>
+              <span>${p.type === 'blend' ? '配方豆' : `單品豆・${p.origin}`}</span>
+              <span>風味：${flavor}</span>
+              <span>口感：${FLAVORS[p.id] ? p.notes : MOUTHFEEL[p.id]}</span>
+              <span>烘焙度：${['淺焙', '中焙', '深焙'].map((level) => (level === p.roast ? `<b>● ${level}</b>` : `○ ${level}`)).join('　')}</span>
+              <span class="btn btn-outline">前往選購</span>
+            </span></span>
           <h3>${p.name}</h3>
           <p>${flavor}</p>
           <p class="card-price">NT$ ${p.price}　半磅 (227G)</p>
@@ -23,7 +31,12 @@
   const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.carousel-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      list.scrollBy({ left: Number(btn.dataset.dir) * list.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+      // 到最後一組再按右鍵，會回到第一組；反過來也一樣
+      const dir = Number(btn.dataset.dir);
+      const end = list.scrollWidth - list.clientWidth;
+      const atEdge = dir > 0 ? list.scrollLeft >= end - 4 : list.scrollLeft <= 4;
+      const left = atEdge ? (dir > 0 ? 0 : end) : list.scrollLeft + dir * list.clientWidth;
+      list.scrollTo({ left, behavior: smooth ? 'smooth' : 'auto' });
     });
   });
 })();

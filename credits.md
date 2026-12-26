@@ -4,10 +4,12 @@
 
 | 檔案 | 用途 | 攝影師 | 網址 |
 |---|---|---|---|
-| images/hero.jpg | 首頁大圖 | Tim Mossholder（待確認） | https://unsplash.com/photos/coffee-roasting-in-playa-del-carmen-YC6RVdoTtIk |
+| images/hero.jpg（首頁大圖用提亮並用同張照片的咖啡豆向右加寬的 hero-wide.webp） | 首頁大圖、關於澤思配圖 | Tim Mossholder（待確認） | https://unsplash.com/photos/coffee-roasting-in-playa-del-carmen-YC6RVdoTtIk |
 | images/roasting.jpg | 烘豆配圖 | Yanapi Senaud（待確認） | https://unsplash.com/photos/person-pouring-coffee-beans-on-a-machine-6HR8vpjYUHo |
 | images/story2.jpg（網站使用調暖色後的 story2-warm.jpg） | 品牌故事 | Milo Miloezger | https://unsplash.com/photos/coffee-beans-on-gray-steel-wok-rKYRJu0n06Y |
-| images/menu-beans.jpg | 下拉選單：咖啡豆、聯絡我們頁首 | Tina Guina | https://unsplash.com/photos/shallow-focus-photography-of-coffee-beans-in-sack-obV_LM0KjxY |
+| images/menu-beans.jpg（下拉選單用調亮後的 menu-popular.webp） | 下拉選單：人氣咖啡豆、聯絡我們頁首 | Tina Guina | https://unsplash.com/photos/shallow-focus-photography-of-coffee-beans-in-sack-obV_LM0KjxY |
+| images/menu-blend.webp（裁切、調亮） | 下拉選單：配方豆 | Karl Fredrickson | https://unsplash.com/photos/person-filling-glass-container-TYIzeCiZ_60 |
+| images/menu-single.webp（裁切、調亮） | 下拉選單：單品豆 | Szymon Satora | https://unsplash.com/photos/a-cup-of-coffee-with-a-dog-on-it-ygAeDaLKJe4 |
 
 ## 設計與內容參考
 
@@ -15,3 +17,4 @@
 - LOGO：自行製作（如使用 AI 或其他工具產生，請在此註明）
 - 咖啡袋圖片：依課程提供的示意圖清除原設計後，重新製作標籤（原圖來源請自行補上）
 - 研磨度說明視窗的 8 個沖煮器具圖示：以 AI 協助繪製的 SVG（視窗版面參考 Verve）
+- 門市據點的示意地圖與 6 張門市插畫：以 AI 協助繪製的 SVG

@@ -5,10 +5,6 @@ const money = (value) => `NT$ ${value.toLocaleString('en-US')}`;
 const typeName = { blend: '配方豆', single: '單品豆' };
 const category = new URLSearchParams(location.search).get('category') || 'all';
 
-// 產地選項
-[...new Set(PRODUCTS.filter((p) => p.type === 'single').map((p) => p.origin))]
-  .forEach((origin) => $('#filter-origin').add(new Option(origin, origin)));
-
 // 右側選單的數量上限
 const MAX_QTY = 20;
 
@@ -24,20 +20,62 @@ const POPULAR = ['a1', 'a2', 's5'];
 // 標示「新品」圖示的商品編號
 const NEW_ITEMS = ['s1', 's2', 's3', 's4'];
 
+// 篩選面板的項目：[顯示文字, 判斷條件]，商品數量會自動計算
+const FILTERS = {
+  '烘焙度': ['淺焙', '中焙', '深焙'].map((roast) => [roast, (p) => p.roast === roast]),
+  '類型': Object.entries(typeName).map(([type, name]) => [name, (p) => p.type === type]),
+  '產地': [...new Set(PRODUCTS.filter((p) => p.type === 'single').map((p) => p.origin))]
+    .map((origin) => [origin, (p) => p.origin === origin]),
+  '推薦': [['人氣', (p) => POPULAR.includes(p.id)], ['新品', (p) => NEW_ITEMS.includes(p.id)]]
+};
+const filterPanel = $('#filter-panel');
+filterPanel.innerHTML = Object.entries(FILTERS).map(([group, options]) => `
+  <fieldset>
+    <legend>${group}</legend>
+    ${options.map(([name], i) => `<label class="filter-option"><input type="checkbox" data-group="${group}" data-index="${i}"><span>${name} (<span class="filter-num"></span>)</span></label>`).join('')}
+  </fieldset>`).join('');
+const filterBoxes = [...filterPanel.querySelectorAll('input')];
+const boxTest = (box) => FILTERS[box.dataset.group][box.dataset.index][1];
+
+// 從導覽列的分類進來時，自動勾選對應的項目
+const START_FILTER = { new: '新品', popular: '人氣', blend: '配方豆', single: '單品豆' };
+filterBoxes.forEach((box) => {
+  if (START_FILTER[category] && FILTERS[box.dataset.group][box.dataset.index][0] === START_FILTER[category]) box.checked = true;
+});
+
+// 同一組勾多個：符合任何一個就顯示；不同組：每組都要符合（skipGroup 用來計算數量）
+function matchProduct(p, skipGroup) {
+  const keyword = $('#search').value.trim();
+  return `${p.name}${p.origin}${p.notes}${FLAVORS[p.id] || ''}`.includes(keyword)
+    && Object.keys(FILTERS).every((group) => {
+      const checked = filterBoxes.filter((box) => box.checked && box.dataset.group === group);
+      return group === skipGroup || !checked.length || checked.some((box) => boxTest(box)(p));
+    });
+}
+
+// 更新每個項目後面的數量，以及「篩選」按鈕和「清除篩選」
+function updateFilters() {
+  filterBoxes.forEach((box) => {
+    const number = PRODUCTS.filter((p) => matchProduct(p, box.dataset.group) && boxTest(box)(p)).length;
+    const option = box.closest('.filter-option');
+    option.querySelector('.filter-num').textContent = number;
+    option.classList.toggle('is-empty', number === 0);
+  });
+  const active = filterBoxes.filter((box) => box.checked).length;
+  $('#filter-active').textContent = active ? ` (${active})` : '';
+  $('#filter-clear').hidden = active === 0 && !$('#search').value;
+}
+
 // 顯示商品
 function renderProducts() {
-  const type = $('#filter-type').value;
-  const roast = $('#filter-roast').value;
-  const origin = $('#filter-origin').value;
   const sort = $('#sort').value;
-  const keyword = $('#search').value.trim();
-  const comingSoon = !['all', 'beans'].includes(category);
-  const list = comingSoon ? [] : PRODUCTS.filter((p) =>
-    (!type || p.type === type) && (!roast || p.roast === roast) && (!origin || p.origin === origin)
-    && `${p.name}${p.origin}${p.notes}${FLAVORS[p.id] || ''}`.includes(keyword));
+  const comingSoon = ['drip', 'drink', 'gift'].includes(category);
+  const list = comingSoon ? [] : PRODUCTS.filter((p) => matchProduct(p));
   if (sort) list.sort((a, b) => (sort === 'low' ? a.price - b.price : b.price - a.price));
 
-  $('#product-count').textContent = comingSoon ? '這個分類即將推出' : `${list.length} 個產品`;
+  $('#product-count').textContent = comingSoon ? '這個分類即將推出'
+    : (list.length ? `${list.length} 個產品` : '沒有符合的商品，請減少勾選的項目，或按「清除篩選」。');
+  updateFilters();
   $('#product-list').innerHTML = list.map((p) => `
     <article class="card">
       <div class="bag-stage stage-${BAG_COLORS[p.id]}" tabindex="0" aria-label="${p.name} 商品明細">
@@ -211,7 +249,25 @@ window.addEventListener('hashchange', handleHash);
 document.querySelector('.header-icons a').addEventListener('click', () => setTimeout(() => $('#search').focus(), 0));
 $('#search').addEventListener('input', renderProducts);
 $('#cart-close').addEventListener('click', () => $('#cart').close());
-document.querySelectorAll('.shop-toolbar select').forEach((el) => el.addEventListener('change', renderProducts));
+$('#sort').addEventListener('change', renderProducts);
+filterPanel.addEventListener('change', renderProducts);
+
+// 展開、收起篩選面板
+function setFilterPanel(open) {
+  filterPanel.hidden = !open;
+  $('#filter-close').hidden = !open;
+  $('#filter-toggle').setAttribute('aria-expanded', String(open));
+}
+$('#filter-toggle').addEventListener('click', () => setFilterPanel(filterPanel.hidden));
+$('#filter-close').addEventListener('click', () => { setFilterPanel(false); $('#filter-toggle').focus(); });
+
+// 清除全部勾選與搜尋文字
+$('#filter-clear').addEventListener('click', () => {
+  filterBoxes.forEach((box) => { box.checked = false; });
+  $('#search').value = '';
+  renderProducts();
+  $('#filter-toggle').focus();
+});
 
 renderProducts();
 renderCart();

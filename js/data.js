@@ -46,3 +46,29 @@ const MOUTHFEEL = {
   s8: '芳香明亮',
   s9: '香甜滑順'
 };
+
+// 門市資料（要改地址、時間或增加門市，改這裡就好）
+// images 是輪播圖片（檔案、說明）；pin 是示意地圖上的位置（左、上，單位 %）；pinLeft 表示店名放在標記左邊
+const STORES = [
+  {
+    id: 'gangshan', name: '高雄店', city: '高雄市',
+    address: '高雄市岡山區岡山路 10 號', phone: '(07) 622-1234', hours: '8:00–18:00', closed: '週一公休',
+    text: '烘豆室就在店裡，可以聞到剛出爐的咖啡香。',
+    images: [['images/store-gangshan.svg', '高雄店外觀插畫'], ['images/store-gangshan-inside.svg', '高雄店烘豆室插畫：烘豆機和一袋袋咖啡豆']],
+    pin: [48.5, 52.8]
+  },
+  {
+    id: 'tainan', name: '台南店', city: '台南市',
+    address: '臺南市東區崇善路 23 號', phone: '(06) 335-6789', hours: '8:00–18:00', closed: '週一公休',
+    text: '老屋改造的安靜空間，適合坐下來喝一杯手沖。',
+    images: [['images/store-tainan.svg', '台南店外觀插畫'], ['images/store-tainan-inside.svg', '台南店室內插畫：拱形木窗和手沖咖啡桌']],
+    pin: [38.0, 28.4]
+  },
+  {
+    id: 'pingtung', name: '屏東店', city: '屏東縣',
+    address: '屏東縣屏東市中正路 174 號', phone: '(08) 738-3456', hours: '8:00–18:00', closed: '週一公休',
+    text: '窗邊吧台陽光充足，適合一個人慢慢喝咖啡。',
+    images: [['images/store-pingtung.svg', '屏東店外觀插畫'], ['images/store-pingtung-inside.svg', '屏東店靠窗吧台插畫：窗外有山和椰子樹']],
+    pin: [74.4, 69.9], pinLeft: true
+  }
+];

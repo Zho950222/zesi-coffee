@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>門市據點｜澤思咖啡 ZESI Coffee Roasters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ===== 共用導覽列（開始） ===== -->
+  <div class="top-bar">
+    <div class="marquee">
+      <div class="marquee-track">
+        <ul class="marquee-group"><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li></ul>
+        <ul class="marquee-group" aria-hidden="true"><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li></ul>
+      </div>
+    </div>
+    <button class="marquee-toggle" type="button" aria-pressed="false" aria-label="暫停跑馬燈"></button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="images/logo-dark.png" alt="澤思咖啡 ZESI Coffee Roasters" width="1075" height="453">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <div class="header-icons">
+        <a href="shop.html#search" aria-label="搜尋商品"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 21 21"/></svg></a>
+        <a href="member.html" aria-label="會員專區"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4.5 21v-3a4 4 0 0 1 4-4h7a4 4 0 0 1 4 4v3Z"/></svg></a>
+        <a class="header-cart" href="shop.html#cart" aria-label="購物車"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h3l2.5 12h10.5l2.5-9H6"/><circle cx="9.5" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span class="cart-badge" id="cart-count" hidden>0</span></a>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="主選單">
+        <ul class="nav-list">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於澤思</a></li>
+          <li><a href="products.html">產品導覽</a></li>
+          <li class="has-mega">
+            <a href="shop.html">線上商店</a>
+            <div class="mega">
+              <div class="mega-list">
+                <p class="mega-title">線上商店</p>
+                <ul>
+                  <li><a href="shop.html?category=all">全部商品</a></li>
+                  <li><a href="shop.html?category=new">新品上市</a></li>
+                  <li><a href="shop.html?category=blend">配方豆</a></li>
+                  <li><a href="shop.html?category=single">單品豆</a></li>
+                </ul>
+              </div>
+              <a class="mega-tile" href="shop.html?category=popular">
+                <img class="mega-img" src="images/menu-popular.webp" alt="" width="800" height="534" loading="lazy">
+                <span class="mega-label">人氣咖啡豆</span>
+              </a>
+              <a class="mega-tile" href="shop.html?category=blend">
+                <img class="mega-img" src="images/menu-blend.webp" alt="" width="800" height="534" loading="lazy">
+                <span class="mega-label">配方豆</span>
+              </a>
+              <a class="mega-tile" href="shop.html?category=single">
+                <img class="mega-img" src="images/menu-single.webp" alt="" width="800" height="534" loading="lazy">
+                <span class="mega-label">單品豆</span>
+              </a>
+            </div>
+          </li>
+          <li><a href="stores.html">門市據點</a></li>
+          <li><a href="news.html">最新消息</a></li>
+          <li><a href="member.html">會員專區</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== 共用導覽列（結束） ===== -->
+
+  <main id="main">
+    <section class="hero hero-short" aria-labelledby="stores-title">
+      <img class="hero-img" src="images/roasting.jpg" alt="烘豆師把咖啡豆倒進機器裡" width="1920" height="1281" fetchpriority="high">
+      <div class="container hero-text">
+        <h1 id="stores-title">門市據點</h1>
+        <p class="hero-sub">Our Stores</p>
+      </div>
+    </section>
+
+    <!-- 門市列表：上方切換地區，每間店左圖右文（資料在 js/data.js，互動在 js/stores.js） -->
+    <section class="section" aria-labelledby="find-title">
+      <div class="container">
+        <h2 class="section-title" id="find-title">澤思門市</h2>
+        <div class="store-tabs" id="store-tabs" role="group" aria-label="選擇地區"></div>
+        <div id="store-areas"></div>
+      </div>
+    </section>
+
+    <!-- 示意地圖視窗：按「地圖」開啟 -->
+    <dialog class="map-dialog" id="map-dialog" aria-labelledby="map-title">
+      <button class="picker-close" type="button" id="map-close" aria-label="關閉地圖">✕</button>
+      <h2 id="map-title"></h2>
+      <p id="map-address"></p>
+      <div class="store-map">
+        <svg viewBox="0 0 430 470" role="img" aria-label="台南、高雄到屏東的示意地圖，標出三間門市的位置"><path class="map-land" d="M91.5 -6.2Q62.9 62.0 68.6 83.7Q74.3 105.4 100.0 117.8Q125.8 130.2 134.3 155.0Q142.9 179.8 150.1 195.3Q157.2 210.8 167.2 235.6Q177.2 260.4 183.5 285.2Q189.8 310.0 189.8 331.7Q189.8 353.4 203.5 376.6Q217.2 399.9 237.2 420.0Q257.2 440.2 274.4 447.9Q291.5 455.7 308.6 469.6L325.8 483.6V480H440V-10Z"/><path class="map-line" d="M142.9 179.8Q182.9 170.5 200.1 172.1Q217.2 173.6 234.3 162.8Q251.5 151.9 268.6 141.1Q285.8 130.2 297.2 108.5Q308.7 86.8 331.5 68.2Q354.4 49.6 397.3 40.3L440.2 31.0"/><path class="map-line" d="M274.4 452.6Q291.5 396.8 294.4 365.8Q297.3 334.8 297.3 306.9Q297.3 279.0 311.6 260.4Q325.8 241.8 348.7 223.2Q371.6 204.6 394.5 189.1Q417.3 173.6 434.5 158.1"/><text x="26" y="300">台灣海峽</text><text x="270" y="42">台南市</text><text x="216" y="350">高雄市</text><text x="338" y="390">屏東縣</text></svg>
+        <div id="store-pins"></div>
+      </div>
+    </dialog>
+
+    <section class="section text-center" aria-labelledby="ask-title">
+      <div class="container">
+        <h2 id="ask-title">來店前有問題？</h2>
+        <p>想詢問咖啡豆、團體訂購或合作，都可以留言給我們。</p>
+        <a class="btn btn-primary" href="contact.html">聯絡我們</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 共用頁尾（開始） ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="images/logo-dark.png" alt="澤思咖啡 ZESI Coffee Roasters" width="1075" height="453">
+      </a>
+      <nav aria-label="頁尾選單">
+        <h2 class="footer-title">網站導覽</h2>
+        <ul class="footer-list footer-menu">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於澤思</a></li>
+          <li><a href="products.html">產品導覽</a></li>
+          <li><a href="shop.html">線上商店</a></li>
+          <li><a href="stores.html">門市據點</a></li>
+          <li><a href="news.html">最新消息</a></li>
+          <li><a href="member.html">會員專區</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">聯絡資訊（虛構）</h2>
+        <address class="footer-contact">
+          高雄市岡山區岡山路 10 號<br>
+          電話：(07) 622-1234<br>
+          Email：sales@zesi.com.tw
+        </address>
+      </div>
+      <div>
+        <h2 class="footer-title">追蹤我們</h2>
+        <ul class="footer-list">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">LINE</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>本網站為學校課程專題之虛構品牌，與現實中任何同名企業無關。</p>
+    </div>
+  </footer>
+  <!-- ===== 共用頁尾（結束） ===== -->
+
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/stores.js"></script>
+</body>
+</html>
