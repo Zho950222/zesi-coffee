@@ -16,8 +16,8 @@
   <div class="top-bar">
     <div class="marquee">
       <div class="marquee-track">
-        <ul class="marquee-group"><li>滿 2000 元免運費</li><li>新年前訂購買9包送1包</li><li>滿 2000 元免運費</li><li>新年前訂購買9包送1包</li></ul>
-        <ul class="marquee-group" aria-hidden="true"><li>滿 2000 元免運費</li><li>新年前訂購買9包送1包</li><li>滿 2000 元免運費</li><li>新年前訂購買9包送1包</li></ul>
+        <ul class="marquee-group"><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li></ul>
+        <ul class="marquee-group" aria-hidden="true"><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li></ul>
       </div>
     </div>
     <button class="marquee-toggle" type="button" aria-pressed="false" aria-label="暫停跑馬燈"></button>
@@ -138,17 +138,24 @@
             <p>線上商店單筆訂單滿 2000 元，運費由我們負擔。</p>
             <a href="news.html#free-shipping">閱讀更多</a>
           </article>
-          <article class="news-card">
+          <article class="news-card" data-offer="gift">
             <span class="tag tag-sale">優惠</span>
-            <h3>新年前訂購買9包送1包</h3>
+            <h3>農曆年前訂購買9包送1包</h3>
             <p>迎接新年，把喜歡的風味帶回家。（專題展示內容）</p>
             <a href="news.html#new-year">閱讀更多</a>
           </article>
           <article class="news-card">
             <span class="tag">新品上市</span>
-            <h3>16 款咖啡豆登場，買3包打8折</h3>
+            <h3>16 款咖啡豆登場<span data-offer="discount">，買3包打8折</span></h3>
             <p>7 款配方豆與 9 款單品豆，找到你的日常風味。</p>
             <a href="news.html#sixteen-beans">閱讀更多</a>
+          </article>
+          <!-- 買9包送1包結束後，換成這一張 -->
+          <article class="news-card" data-offer-ended="gift" hidden>
+            <span class="tag">新品上市</span>
+            <h3>四款淺焙單品豆新上架</h3>
+            <p>哥斯大黎加、衣索比亞、瓜地馬拉與肯亞，四種產地風味。</p>
+            <a href="news.html#new-single-origin">閱讀更多</a>
           </article>
         </div>
       </div>
@@ -161,7 +168,7 @@
         <span><strong>門市據點</strong>來店裡喝杯現沖的咖啡</span>
       </a>
       <a class="entry-card" href="member.html">
-        <span><strong>會員專區</strong>查看訂單、點數與優惠（展示版）</span>
+        <span><strong>會員專區</strong>查看訂單與點數（展示版）</span>
       </a>
     </section>
   </main>
@@ -208,6 +215,7 @@
   </footer>
   <!-- ===== 共用頁尾（結束） ===== -->
 
+  <script src="js/promo.js"></script>
   <script src="js/main.js"></script>
   <script src="js/data.js"></script>
   <script src="js/home.js"></script>

@@ -1,8 +1,8 @@
 /* 澤思咖啡｜線上商店：篩選、排序、購物車（展示版） */
-const FREE_SHIPPING = 2000;
-// 優惠活動（要改包數或折扣，改這裡就好；活動結束把包數改成 0 就會停止）
-const DISCOUNT = { packs: 3, rate: 0.8, label: '買 3 包打 8 折' };   // 滿 3 包，全部咖啡豆 8 折
-const GIFT = { packs: 9, label: '買 9 包送 1 包' };                  // 每滿 9 包另外送 1 包，不影響金額
+// 優惠活動（內容與截止日在 js/promo.js，到期會自動停止）
+const FREE_SHIPPING = activeOffer('shipping')?.amount ?? 0;   // 滿額免運費
+const DISCOUNT = activeOffer('discount') ?? { packs: 0 };     // 滿 3 包，全部咖啡豆 8 折
+const GIFT = activeOffer('gift') ?? { packs: 0 };             // 每滿 9 包另外送 1 包，不影響金額
 const $ = (selector) => document.querySelector(selector);
 const money = (value) => `NT$ ${value.toLocaleString('en-US')}`;
 const typeName = { blend: '配方豆', single: '單品豆' };
@@ -132,19 +132,19 @@ function renderCart() {
       </span>
     </li>`).join('') + (gifts ? `
     <li class="cart-item cart-gift">
-      <span>贈品：咖啡豆　半磅 (227G)<br><span class="cart-grind">${GIFT.label}，另外贈送</span><br><span class="card-price">免費</span></span>
+      <span>贈品：咖啡豆　半磅 (227G)<br><span class="cart-grind">${GIFT.title}，另外贈送</span><br><span class="card-price">免費</span></span>
       <span class="cart-gift-qty">${gifts} 包</span>
     </li>` : '') : '<li>購物車是空的</li>';
   $('#cart-subtotal').textContent = money(subtotal);
   $('#cart-discount-row').hidden = !hasDiscount;
-  $('#cart-discount-name').textContent = DISCOUNT.label;
+  $('#cart-discount-name').textContent = DISCOUNT.title ?? '';
   $('#cart-discount').textContent = `− ${money(subtotal - total)}`;
   $('#cart-total').textContent = money(total);
   // 提示：還差多少可以享有優惠、贈品與免運費
   const hints = [];
   if (count && DISCOUNT.packs > 0 && !hasDiscount) hints.push(`再買 ${DISCOUNT.packs - count} 包，全部打 8 折`);
-  if (hasDiscount && GIFT.packs > 0) hints.push(`再買 ${GIFT.packs - (count % GIFT.packs)} 包，${gifts ? '多' : '就'}送 1 包`);
-  hints.push(total >= FREE_SHIPPING ? '已達免運費門檻' : `再買 ${money(FREE_SHIPPING - total)} 就免運費`);
+  if (GIFT.packs > 0 && (hasDiscount || (DISCOUNT.packs === 0 && count))) hints.push(`再買 ${GIFT.packs - (count % GIFT.packs)} 包，${gifts ? '多' : '就'}送 1 包`);
+  if (FREE_SHIPPING > 0) hints.push(total >= FREE_SHIPPING ? '已達免運費門檻' : `再買 ${money(FREE_SHIPPING - total)} 就免運費`);
   $('#cart-hints').innerHTML = hints.map((text) => `<li>${text}</li>`).join('');
   try { localStorage.setItem('zesi-cart', JSON.stringify(cart)); } catch (error) { /* 無法儲存時略過 */ }
 }

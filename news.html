@@ -16,8 +16,8 @@
   <div class="top-bar">
     <div class="marquee">
       <div class="marquee-track">
-        <ul class="marquee-group"><li>滿 2000 元免運費</li><li>新年前訂購買9包送1包</li><li>滿 2000 元免運費</li><li>新年前訂購買9包送1包</li></ul>
-        <ul class="marquee-group" aria-hidden="true"><li>滿 2000 元免運費</li><li>新年前訂購買9包送1包</li><li>滿 2000 元免運費</li><li>新年前訂購買9包送1包</li></ul>
+        <ul class="marquee-group"><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li></ul>
+        <ul class="marquee-group" aria-hidden="true"><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li></ul>
       </div>
     </div>
     <button class="marquee-toggle" type="button" aria-pressed="false" aria-label="暫停跑馬燈"></button>
@@ -89,6 +89,14 @@
       </div>
     </section>
 
+    <!-- 優惠活動專區：所有人都看得到（內容與截止日在 js/promo.js，到期自動移除） -->
+    <section class="section section-tint" id="offers" aria-labelledby="offers-title">
+      <div class="container">
+        <h2 class="section-title" id="offers-title">進行中的優惠活動</h2>
+        <div class="grid grid-3" id="offer-list"></div>
+      </div>
+    </section>
+
     <!-- 消息列表：上方切換分類，點卡片看全文（資料在 js/data.js 的 NEWS，互動在 js/news.js） -->
     <section class="section" aria-labelledby="news-list-title">
       <div class="container">
@@ -147,6 +155,7 @@
   </footer>
   <!-- ===== 共用頁尾（結束） ===== -->
 
+  <script src="js/promo.js"></script>
   <script src="js/main.js"></script>
   <script src="js/data.js"></script>
   <script src="js/news.js"></script>

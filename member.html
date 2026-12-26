@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>會員專區｜澤思咖啡 ZESI Coffee Roasters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ===== 共用導覽列（開始） ===== -->
+  <div class="top-bar">
+    <div class="marquee">
+      <div class="marquee-track">
+        <ul class="marquee-group"><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li></ul>
+        <ul class="marquee-group" aria-hidden="true"><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li><li data-offer="shipping">滿 2000 元免運費</li><li data-offer="gift">農曆年前訂購買9包送1包</li></ul>
+      </div>
+    </div>
+    <button class="marquee-toggle" type="button" aria-pressed="false" aria-label="暫停跑馬燈"></button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="images/logo-dark.png" alt="澤思咖啡 ZESI Coffee Roasters" width="1075" height="453">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <div class="header-icons">
+        <a href="shop.html#search" aria-label="搜尋商品"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 21 21"/></svg></a>
+        <a href="member.html" aria-label="會員專區"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4.5 21v-3a4 4 0 0 1 4-4h7a4 4 0 0 1 4 4v3Z"/></svg></a>
+        <a class="header-cart" href="shop.html#cart" aria-label="購物車"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h3l2.5 12h10.5l2.5-9H6"/><circle cx="9.5" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span class="cart-badge" id="cart-count" hidden>0</span></a>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="主選單">
+        <ul class="nav-list">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於澤思</a></li>
+          <li><a href="products.html">產品導覽</a></li>
+          <li class="has-mega">
+            <a href="shop.html">線上商店</a>
+            <div class="mega">
+              <div class="mega-list">
+                <p class="mega-title">線上商店</p>
+                <ul>
+                  <li><a href="shop.html?category=all">全部商品</a></li>
+                  <li><a href="shop.html?category=new">新品上市</a></li>
+                  <li><a href="shop.html?category=blend">配方豆</a></li>
+                  <li><a href="shop.html?category=single">單品豆</a></li>
+                </ul>
+              </div>
+              <a class="mega-tile" href="shop.html?category=popular">
+                <img class="mega-img" src="images/menu-popular.webp" alt="" width="800" height="534" loading="lazy">
+                <span class="mega-label">人氣咖啡豆</span>
+              </a>
+              <a class="mega-tile" href="shop.html?category=blend">
+                <img class="mega-img" src="images/menu-blend.webp" alt="" width="800" height="534" loading="lazy">
+                <span class="mega-label">配方豆</span>
+              </a>
+              <a class="mega-tile" href="shop.html?category=single">
+                <img class="mega-img" src="images/menu-single.webp" alt="" width="800" height="534" loading="lazy">
+                <span class="mega-label">單品豆</span>
+              </a>
+            </div>
+          </li>
+          <li><a href="stores.html">門市據點</a></li>
+          <li><a href="news.html">最新消息</a></li>
+          <li><a href="member.html">會員專區</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== 共用導覽列（結束） ===== -->
+
+  <main id="main">
+    <section class="hero hero-short hero-member" aria-labelledby="member-title">
+      <img class="hero-img" src="images/member.webp" alt="手沖濾杯裡的咖啡粉正在冒泡" width="1920" height="1024" fetchpriority="high">
+      <div class="container hero-text">
+        <h1 id="member-title">會員專區</h1>
+        <p class="hero-sub">Members</p>
+      </div>
+    </section>
+
+    <!-- 登入與註冊（展示版：只檢查欄位，不會送出或儲存資料；互動在 js/member.js） -->
+    <section class="section" id="member-guest" aria-label="登入與註冊">
+      <div class="container member-layout">
+        <div>
+          <div class="store-tabs member-tabs" role="group" aria-label="選擇登入或註冊">
+            <button type="button" data-form="login" aria-pressed="true">登入</button>
+            <button type="button" data-form="register" aria-pressed="false">註冊</button>
+          </div>
+
+          <form class="contact-form" id="login-form" novalidate>
+            <h2>歡迎回來</h2>
+              <div class="form-field">
+                <label for="m-email">電子信箱</label>
+                <input id="m-email" type="email" required aria-describedby="m-email-error" data-empty="請填寫電子信箱" maxlength="80" placeholder="name@example.com" autocomplete="off">
+                <p class="form-error" id="m-email-error"></p>
+              </div>
+              <div class="form-field">
+                <label for="m-password">密碼</label>
+                <input id="m-password" type="password" required aria-describedby="m-password-error" data-empty="請填寫密碼" maxlength="40" autocomplete="new-password">
+                <p class="form-error" id="m-password-error"></p>
+              </div>
+            <button class="btn btn-primary" type="submit" disabled>登入</button>
+          </form>
+
+          <form class="contact-form" id="register-form" novalidate hidden>
+            <h2>加入會員</h2>
+              <div class="form-field">
+                <label for="r-name">姓名</label>
+                <input id="r-name" type="text" required aria-describedby="r-name-error" data-empty="請填寫姓名" maxlength="20" autocomplete="off">
+                <p class="form-error" id="r-name-error"></p>
+              </div>
+              <div class="form-field">
+                <label for="r-email">電子信箱</label>
+                <input id="r-email" type="email" required aria-describedby="r-email-error" data-empty="請填寫電子信箱" maxlength="80" placeholder="name@example.com" autocomplete="off">
+                <p class="form-error" id="r-email-error"></p>
+              </div>
+              <div class="form-field">
+                <label for="r-password">密碼（至少 8 個字）</label>
+                <input id="r-password" type="password" required aria-describedby="r-password-error" data-empty="請設定密碼" minlength="8" maxlength="40" autocomplete="new-password">
+                <p class="form-error" id="r-password-error"></p>
+              </div>
+              <div class="form-field">
+                <label for="r-again">再輸入一次密碼</label>
+                <input id="r-again" type="password" required aria-describedby="r-again-error" data-empty="請再輸入一次密碼" maxlength="40" data-same="r-password" autocomplete="new-password">
+                <p class="form-error" id="r-again-error"></p>
+              </div>
+            <button class="btn btn-primary" type="submit" disabled>註冊</button>
+          </form>
+          <p class="form-hint member-note">這是展示用的會員功能，不會儲存資料，請不要輸入真實的密碼。</p>
+        </div>
+
+        <aside class="member-perks" aria-labelledby="perks-title">
+          <h2 id="perks-title">會員好處</h2>
+          <dl class="spirit">
+            <div><dt>加入禮</dt><dd>註冊就送 50 點</dd></div>
+            <div><dt>累積點數</dt><dd>每消費 100 元得 1 點，1 點可折抵 1 元</dd></div>
+            <div><dt>生日月</dt><dd>生日當月，點數 2 倍</dd></div>
+            <div><dt>訂單紀錄</dt><dd>隨時查看，喜歡的咖啡豆一鍵再買</dd></div>
+          </dl>
+          <button class="btn btn-outline" type="button" id="member-demo">用示範會員看看</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 會員中心：登入後顯示（示意資料在 js/data.js 的 MEMBER） -->
+    <section class="section" id="member-center" aria-labelledby="center-title" hidden>
+      <div class="container">
+        <div class="member-head">
+          <h2 id="center-title" tabindex="-1"></h2>
+          <button class="btn btn-outline" type="button" id="member-logout">登出</button>
+        </div>
+        <dl class="member-stats">
+          <div><dt>可用點數</dt><dd id="stat-points"></dd></div>
+          <div><dt>訂單</dt><dd id="stat-orders"></dd></div>
+        </dl>
+        <div class="store-tabs" id="center-tabs" role="group" aria-label="選擇會員資料">
+          <button type="button" data-panel="orders" aria-pressed="true">訂單紀錄</button>
+          <button type="button" data-panel="points" aria-pressed="false">點數紀錄</button>
+        </div>
+        <div id="panel-orders"></div>
+        <div id="panel-points" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 共用頁尾（開始） ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="images/logo-dark.png" alt="澤思咖啡 ZESI Coffee Roasters" width="1075" height="453">
+      </a>
+      <nav aria-label="頁尾選單">
+        <h2 class="footer-title">網站導覽</h2>
+        <ul class="footer-list footer-menu">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於澤思</a></li>
+          <li><a href="products.html">產品導覽</a></li>
+          <li><a href="shop.html">線上商店</a></li>
+          <li><a href="stores.html">門市據點</a></li>
+          <li><a href="news.html">最新消息</a></li>
+          <li><a href="member.html">會員專區</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">聯絡資訊（虛構）</h2>
+        <address class="footer-contact">
+          高雄市岡山區岡山路 10 號<br>
+          電話：(07) 622-1234<br>
+          Email：sales@zesi.com.tw
+        </address>
+      </div>
+      <div>
+        <h2 class="footer-title">追蹤我們</h2>
+        <ul class="footer-list">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">LINE</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>本網站為學校課程專題之虛構品牌，與現實中任何同名企業無關。</p>
+    </div>
+  </footer>
+  <!-- ===== 共用頁尾（結束） ===== -->
+
+  <script src="js/promo.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/member.js"></script>
+</body>
+</html>
