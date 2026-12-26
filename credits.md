@@ -10,6 +10,12 @@
 | images/menu-beans.jpg（下拉選單用調亮後的 menu-popular.webp） | 下拉選單：人氣咖啡豆、聯絡我們頁首 | Tina Guina | https://unsplash.com/photos/shallow-focus-photography-of-coffee-beans-in-sack-obV_LM0KjxY |
 | images/menu-blend.webp（裁切、調亮） | 下拉選單：配方豆 | Karl Fredrickson | https://unsplash.com/photos/person-filling-glass-container-TYIzeCiZ_60 |
 | images/menu-single.webp（裁切、調亮） | 下拉選單：單品豆 | Szymon Satora | https://unsplash.com/photos/a-cup-of-coffee-with-a-dog-on-it-ygAeDaLKJe4 |
+| images/store-gangshan.webp | 門市據點：高雄店外觀（裁切，修掉原店家招牌） | Skyler Smith | https://unsplash.com/photos/7S62Ck3qbow |
+| images/store-gangshan-inside.webp | 門市據點：高雄店店內 | Petr Sevcovic | https://unsplash.com/photos/qE1jxYXiwOA |
+| images/store-tainan.webp | 門市據點：台南店外觀 | Kevin Yudhistira Alloni | https://unsplash.com/photos/NORTGK4DomM |
+| images/store-tainan-inside.webp、images/store-hero.webp | 門市據點：台南店店內、頁首大圖 | Shawn | https://unsplash.com/photos/nmpW_WwwVSc |
+| images/store-pingtung.webp | 門市據點：屏東店外觀（裁切，去掉原店家招牌） | Masha（帳號 masha-uu，待確認） | https://unsplash.com/photos/MAOeoQHXsNQ |
+| images/store-pingtung-inside.webp | 門市據點：屏東店店內 | Aleksandra Dementeva | https://unsplash.com/photos/6lpikFFzyd4 |
 
 ## 設計與內容參考
 
@@ -17,4 +23,4 @@
 - LOGO：自行製作（如使用 AI 或其他工具產生，請在此註明）
 - 咖啡袋圖片：依課程提供的示意圖清除原設計後，重新製作標籤（原圖來源請自行補上）
 - 研磨度說明視窗的 8 個沖煮器具圖示：以 AI 協助繪製的 SVG（視窗版面參考 Verve）
-- 門市據點的示意地圖與 6 張門市插畫：以 AI 協助繪製的 SVG
+- 門市據點的示意地圖：以 AI 協助繪製的 SVG

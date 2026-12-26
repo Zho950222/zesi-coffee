@@ -144,9 +144,10 @@ zesi-coffee/
 | images/hero-wide.webp | 首頁主視覺電腦版（手機、平板用 hero-natural.webp；hero.jpg 提亮並向右加寬，右側用同一張照片的咖啡豆補滿，2350×934）；.hero-home。使用者選定：職人烘豆照片、自然色、滿版、鏟子不要太大有壓迫感；不要染色、霧感、左右切割、大片全黑 |
 | images/hero.jpg | 關於澤思配圖 |
 | images/story.jpg | 首頁品牌精神配圖 |
-| images/roasting.jpg | 首頁門市與會員入口（.entry-wide，一張照片橫跨左右兩格，使用者選定）、關於澤思與門市據點頁首 |
-| images/store-gangshan.svg、store-tainan.svg、store-pingtung.svg | 門市外觀插畫 |
-| images/store-gangshan-inside.svg、store-tainan-inside.svg、store-pingtung-inside.svg | 門市室內插畫 |
+| images/roasting.jpg | 首頁門市與會員入口（.entry-wide，一張照片橫跨左右兩格，使用者選定）、關於澤思頁首 |
+| images/store-hero.webp | 門市據點頁首大圖（與台南店店內同一張照片，裁成橫幅） |
+| images/store-gangshan.webp、store-tainan.webp、store-pingtung.webp | 門市外觀照片 |
+| images/store-gangshan-inside.webp、store-tainan-inside.webp、store-pingtung-inside.webp | 門市店內照片 |
 | images/menu-blend.webp、images/menu-single.webp | 下拉選單「配方豆」「單品豆」圖（手沖照片，來源見 credits.md；使用者要求不用咖啡袋圖、不放生豆，並調亮以配合彩色包裝袋） |
 | images/menu-popular.webp | 下拉選單「人氣咖啡豆」圖（menu-beans.jpg 調亮版） |
 | images/menu-beans.jpg | 聯絡我們頁首大圖 |
@@ -191,7 +192,7 @@ zesi-coffee/
 - shop.html 按「加入購物車」會滑出右側選單（.picker）選研磨度與數量，商品圖上的明細只放說明（使用者要求字不要小）
 - shop.html 研磨度（參考 Verve）：全豆／粗／中／細研磨，下拉選單樣式仿 Verve（.grind-select，白底用 --color-white），「有什麼不同？」會跳出說明視窗（.grind-guide，8 種沖煮器具，圖示為自行繪製的 SVG），選項在 js/shop.js 的 GRINDS；購物車把不同研磨度分開記錄（全豆為「a1」，其他為「a1|medium」）
 - 結帳頁與訂單查詢尚未製作
-- stores.html：3 間虛構門市（高雄店、台南店、屏東店；地址、電話、時間由使用者提供），資料在 js/data.js 的 STORES，互動在 js/stores.js；版面參考 Verve（地區切換、左圖右文、圖片輪播），「地圖」按鈕開啟自行繪製的示意地圖；每店 2 張插畫 images/store-*.svg（日後可換照片）
+- stores.html：3 間虛構門市（高雄店、台南店、屏東店；地址、電話、時間由使用者提供），資料在 js/data.js 的 STORES，互動在 js/stores.js；版面參考 Verve（地區切換、左圖右文、圖片輪播），「地圖」按鈕開啟自行繪製的示意地圖；每店 2 張照片 images/store-*.webp（外觀、店內，使用者提供的 Unsplash 照片，已去掉原店家招牌）
 - contact.html：表單互動在 js/contact.js（只檢查欄位，不送出、不儲存）；表單樣式 .form-field、.form-error、.form-notice 可給會員頁與結帳頁共用；問答用 .faq-item（details／summary）
 
 - 品牌名稱已定案為 ZESI Coffee Roasters／澤思咖啡（曾考慮 VERVE、Zest Coffee，因與現實品牌名稱相近而放棄）

@@ -15,7 +15,7 @@ storeAreas.innerHTML = cities.map((city) => `
     <article class="store-panel">
       <div class="store-slider" data-index="0" role="group" aria-label="${s.name}圖片">
         <button class="slide-btn" type="button" data-slide="-1" aria-label="${s.name}上一張圖片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-        <div class="slides">${s.images.map(([src, alt], i) => `<img src="${src}" alt="${alt}" width="480" height="320" ${i ? 'hidden' : ''}>`).join('')}</div>
+        <div class="slides">${s.images.map(([src, alt], i) => `<img src="${src}" alt="${alt}" width="1000" height="750" ${i ? 'hidden' : ''}>`).join('')}</div>
         <button class="slide-btn" type="button" data-slide="1" aria-label="${s.name}下一張圖片"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
       </div>
       <div class="store-info">
