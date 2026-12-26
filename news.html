@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>最新消息｜澤思咖啡 ZESI Coffee Roasters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <!-- ===== 共用導覽列（開始） ===== -->
+  <div class="top-bar">
+    <div class="marquee">
+      <div class="marquee-track">
+        <ul class="marquee-group"><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li></ul>
+        <ul class="marquee-group" aria-hidden="true"><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li><li>滿 2000 元免運費</li><li>新年前訂購享折扣優惠</li></ul>
+      </div>
+    </div>
+    <button class="marquee-toggle" type="button" aria-pressed="false" aria-label="暫停跑馬燈"></button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="images/logo-dark.png" alt="澤思咖啡 ZESI Coffee Roasters" width="1075" height="453">
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="開啟選單">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <div class="header-icons">
+        <a href="shop.html#search" aria-label="搜尋商品"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 21 21"/></svg></a>
+        <a href="member.html" aria-label="會員專區"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4.5 21v-3a4 4 0 0 1 4-4h7a4 4 0 0 1 4 4v3Z"/></svg></a>
+        <a class="header-cart" href="shop.html#cart" aria-label="購物車"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h3l2.5 12h10.5l2.5-9H6"/><circle cx="9.5" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg><span class="cart-badge" id="cart-count" hidden>0</span></a>
+      </div>
+      <nav class="site-nav" id="site-nav" aria-label="主選單">
+        <ul class="nav-list">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於澤思</a></li>
+          <li><a href="products.html">產品導覽</a></li>
+          <li class="has-mega">
+            <a href="shop.html">線上商店</a>
+            <div class="mega">
+              <div class="mega-list">
+                <p class="mega-title">線上商店</p>
+                <ul>
+                  <li><a href="shop.html?category=all">全部商品</a></li>
+                  <li><a href="shop.html?category=new">新品上市</a></li>
+                  <li><a href="shop.html?category=blend">配方豆</a></li>
+                  <li><a href="shop.html?category=single">單品豆</a></li>
+                </ul>
+              </div>
+              <a class="mega-tile" href="shop.html?category=popular">
+                <img class="mega-img" src="images/menu-popular.webp" alt="" width="800" height="534" loading="lazy">
+                <span class="mega-label">人氣咖啡豆</span>
+              </a>
+              <a class="mega-tile" href="shop.html?category=blend">
+                <img class="mega-img" src="images/menu-blend.webp" alt="" width="800" height="534" loading="lazy">
+                <span class="mega-label">配方豆</span>
+              </a>
+              <a class="mega-tile" href="shop.html?category=single">
+                <img class="mega-img" src="images/menu-single.webp" alt="" width="800" height="534" loading="lazy">
+                <span class="mega-label">單品豆</span>
+              </a>
+            </div>
+          </li>
+          <li><a href="stores.html">門市據點</a></li>
+          <li><a href="news.html">最新消息</a></li>
+          <li><a href="member.html">會員專區</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== 共用導覽列（結束） ===== -->
+
+  <main id="main">
+    <section class="hero hero-short hero-news" aria-labelledby="news-page-title">
+      <img class="hero-img" src="images/news-hero.webp" alt="熱水從手沖壺緩緩注入濾杯" width="1920" height="900" fetchpriority="high">
+      <div class="container hero-text">
+        <h1 id="news-page-title">最新消息</h1>
+        <p class="hero-sub">News</p>
+      </div>
+    </section>
+
+    <!-- 消息列表：上方切換分類，點卡片看全文（資料在 js/data.js 的 NEWS，互動在 js/news.js） -->
+    <section class="section" aria-labelledby="news-list-title">
+      <div class="container">
+        <h2 class="section-title" id="news-list-title">澤思近況</h2>
+        <div class="store-tabs" id="news-tabs" role="group" aria-label="選擇消息分類"></div>
+        <div class="news-grid" id="news-list"></div>
+      </div>
+    </section>
+
+    <!-- 消息全文視窗 -->
+    <dialog class="news-dialog" id="news-dialog" aria-labelledby="news-dialog-title">
+      <button class="picker-close news-close" type="button" id="news-close" aria-label="關閉">✕</button>
+      <div id="news-content"></div>
+    </dialog>
+  </main>
+
+  <!-- ===== 共用頁尾（開始） ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <a class="logo" href="index.html">
+        <img class="logo-img" src="images/logo-dark.png" alt="澤思咖啡 ZESI Coffee Roasters" width="1075" height="453">
+      </a>
+      <nav aria-label="頁尾選單">
+        <h2 class="footer-title">網站導覽</h2>
+        <ul class="footer-list footer-menu">
+          <li><a href="index.html">首頁</a></li>
+          <li><a href="about.html">關於澤思</a></li>
+          <li><a href="products.html">產品導覽</a></li>
+          <li><a href="shop.html">線上商店</a></li>
+          <li><a href="stores.html">門市據點</a></li>
+          <li><a href="news.html">最新消息</a></li>
+          <li><a href="member.html">會員專區</a></li>
+          <li><a href="contact.html">聯絡我們</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">聯絡資訊（虛構）</h2>
+        <address class="footer-contact">
+          高雄市岡山區岡山路 10 號<br>
+          電話：(07) 622-1234<br>
+          Email：sales@zesi.com.tw
+        </address>
+      </div>
+      <div>
+        <h2 class="footer-title">追蹤我們</h2>
+        <ul class="footer-list">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">LINE</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>本網站為學校課程專題之虛構品牌，與現實中任何同名企業無關。</p>
+    </div>
+  </footer>
+  <!-- ===== 共用頁尾（結束） ===== -->
+
+  <script src="js/main.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/news.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* 澤思咖啡｜最新消息：分類切換、消息卡片、全文視窗 */
+const newsTabs = document.querySelector('#news-tabs');
+const newsList = document.querySelector('#news-list');
+const newsDialog = document.querySelector('#news-dialog');
+const newsTypes = ['活動公告', '新品上市', '媒體報導'];
+
+// 圖片：有照片就放照片，沒有照片就把咖啡袋排在一起
+const newsPicture = (n) => n.image
+  ? `<img class="news-photo" src="${n.image[0]}" alt="${n.image[1]}" loading="lazy">`
+  : `<span class="news-bags stage-${BAG_COLORS[n.bags[0]]}">${n.bags.map((id) =>
+    `<img src="images/bags/${id}.webp" alt="${PRODUCTS.find((p) => p.id === id).name} 咖啡袋" width="600" height="903" loading="lazy">`).join('')}</span>`;
+const newsMeta = (n) => `<p class="news-meta"><span class="tag">${n.type}</span><time datetime="${n.date.replaceAll('.', '-')}">${n.date}</time></p>`;
+
+newsTabs.innerHTML = ['', ...newsTypes].map((type) =>
+  `<button type="button" data-type="${type}" aria-pressed="${type === ''}">${type || '全部'}</button>`).join('');
+
+newsList.innerHTML = NEWS.map((n) => `
+  <article class="news-item" data-type="${n.type}">
+    <div class="news-pic">${newsPicture(n)}</div>
+    ${newsMeta(n)}
+    <h3>${n.title}</h3>
+    <p>${n.summary}</p>
+    <a href="#${n.id}" aria-haspopup="dialog" aria-label="閱讀更多：${n.title}">閱讀更多</a>
+  </article>`).join('');
+
+// 切換分類
+newsTabs.addEventListener('click', (event) => {
+  const tab = event.target.closest('[data-type]');
+  if (!tab) return;
+  newsTabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === tab)));
+  newsList.querySelectorAll('.news-item').forEach((item) => {
+    item.hidden = tab.dataset.type !== '' && item.dataset.type !== tab.dataset.type;
+  });
+});
+
+// 依網址 # 後面的代號開啟全文，所以首頁可以直接連到某一則消息
+function showNews() {
+  const news = NEWS.find((n) => `#${n.id}` === location.hash);
+  if (!news) { if (newsDialog.open) newsDialog.close(); return; }
+  document.querySelector('#news-content').innerHTML = `
+    <div class="news-pic">${newsPicture(news)}</div>
+    <div class="news-text">
+      ${newsMeta(news)}
+      <h2 id="news-dialog-title">${news.title}</h2>
+      ${news.text.map((t) => `<p>${t}</p>`).join('')}
+      <a class="btn btn-primary" href="${news.link[0]}">${news.link[1]}</a>
+    </div>`;
+  if (!newsDialog.open) newsDialog.showModal();
+  newsDialog.scrollTop = 0;
+}
+window.addEventListener('hashchange', showNews);
+showNews();
+
+// 關閉全文：按 ✕、視窗外面或 Esc，並把網址還原
+newsDialog.addEventListener('click', (event) => {
+  if (event.target === newsDialog || event.target.closest('#news-close')) newsDialog.close();
+});
+newsDialog.addEventListener('close', () => {
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+});
