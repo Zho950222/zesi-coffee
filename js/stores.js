@@ -1,4 +1,4 @@
-/* 澤思咖啡｜門市據點：地區切換、圖片輪播、示意地圖視窗 */
+/* 澤思咖啡｜門市據點：地區切換、圖片輪播、地圖視窗 */
 const storeTabs = document.querySelector('#store-tabs');
 const storeAreas = document.querySelector('#store-areas');
 const mapDialog = document.querySelector('#map-dialog');
@@ -50,17 +50,17 @@ storeAreas.addEventListener('click', (event) => {
     slider.dataset.index = next;
     pictures.forEach((img, i) => { img.hidden = i !== next; });
   }
-  // 開啟地圖，標出這間門市
+  // 開啟這間門市的地圖
   const mapButton = event.target.closest('[data-map]');
   if (mapButton) {
     const store = STORES.find((s) => s.id === mapButton.dataset.map);
     document.querySelector('#map-title').textContent = store.name;
     document.querySelector('#map-address').textContent = store.address;
-    document.querySelector('#store-pins').innerHTML = STORES.map((s) => `
-      <span class="map-pin${s === store ? ' is-active' : ''}${s.pinLeft ? ' pin-left' : ''}" style="left:${s.pin[0]}%;top:${s.pin[1]}%">
-        <svg viewBox="0 0 32 42" aria-hidden="true"><path d="M16 1a15 15 0 0 0-15 15c0 10 15 25 15 25s15-15 15-25A15 15 0 0 0 16 1Z"/><circle cx="16" cy="16" r="5.5"/></svg>
-        <span>${s.name}</span>
-      </span>`).join('');
+    const [src, alt, position] = store.map;
+    const picture = document.querySelector('#map-img');
+    picture.src = src;
+    picture.alt = alt;
+    picture.style.objectPosition = position;   // 手機裁切時，讓門市標記留在畫面裡
     mapDialog.showModal();
   }
 });

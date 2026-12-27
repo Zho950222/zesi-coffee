@@ -97,15 +97,13 @@
       </div>
     </section>
 
-    <!-- 示意地圖視窗：按「地圖」開啟 -->
+    <!-- 門市地圖視窗：按「地圖」開啟 -->
     <dialog class="map-dialog" id="map-dialog" aria-labelledby="map-title">
       <button class="picker-close" type="button" id="map-close" aria-label="關閉地圖">✕</button>
       <h2 id="map-title"></h2>
       <p id="map-address"></p>
-      <div class="store-map">
-        <svg viewBox="0 0 430 470" role="img" aria-label="台南、高雄到屏東的示意地圖，標出三間門市的位置"><path class="map-land" d="M91.5 -6.2Q62.9 62.0 68.6 83.7Q74.3 105.4 100.0 117.8Q125.8 130.2 134.3 155.0Q142.9 179.8 150.1 195.3Q157.2 210.8 167.2 235.6Q177.2 260.4 183.5 285.2Q189.8 310.0 189.8 331.7Q189.8 353.4 203.5 376.6Q217.2 399.9 237.2 420.0Q257.2 440.2 274.4 447.9Q291.5 455.7 308.6 469.6L325.8 483.6V480H440V-10Z"/><path class="map-line" d="M142.9 179.8Q182.9 170.5 200.1 172.1Q217.2 173.6 234.3 162.8Q251.5 151.9 268.6 141.1Q285.8 130.2 297.2 108.5Q308.7 86.8 331.5 68.2Q354.4 49.6 397.3 40.3L440.2 31.0"/><path class="map-line" d="M274.4 452.6Q291.5 396.8 294.4 365.8Q297.3 334.8 297.3 306.9Q297.3 279.0 311.6 260.4Q325.8 241.8 348.7 223.2Q371.6 204.6 394.5 189.1Q417.3 173.6 434.5 158.1"/><text x="26" y="300">台灣海峽</text><text x="270" y="42">台南市</text><text x="216" y="350">高雄市</text><text x="338" y="390">屏東縣</text></svg>
-        <div id="store-pins"></div>
-      </div>
+      <img class="store-map" id="map-img" alt="" width="1050" height="700">
+      <p class="map-source">地圖來源：<a href="https://www.bing.com/maps" target="_blank" rel="noopener">Bing 地圖</a></p>
     </dialog>
 
     <section class="section text-center" aria-labelledby="ask-title">

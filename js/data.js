@@ -59,21 +59,21 @@ const STORES = [
     address: '高雄市岡山區岡山路 10 號', phone: '(07) 622-1234', hours: '8:00–18:00', closed: '週一公休',
     text: '戶外座位可看到夕陽，適合和朋友坐下來喝咖啡聊天。',
     images: [['images/store-gangshan.webp', '高雄店戶外座位，傍晚的陽光灑在桌椅上'], ['images/store-gangshan-inside.webp', '高雄店店內，木桌、吧台與陳列的咖啡豆']],
-    pin: [48.5, 52.8]
+    map: ['images/map-gangshan.webp', '高雄店地圖，位於岡山區岡山路，靠近岡山公園與岡山河堤公園', '52% 50%']
   },
   {
     id: 'tainan', name: '台南店', city: '台南市',
     address: '臺南市東區崇善路 23 號', phone: '(06) 335-6789', hours: '8:00–18:00', closed: '週一公休',
     text: '老屋改造的安靜空間，適合坐下來喝一杯手沖。',
     images: [['images/store-tainan.webp', '台南店的老屋庭院，紅磚地和綠色植物'], ['images/store-tainan-inside.webp', '台南店店內，木桌椅、白磚牆與吊燈']],
-    pin: [38.0, 28.4]
+    map: ['images/map-tainan.webp', '台南店地圖，位於東區，靠近中華東路三段', '54% 50%']
   },
   {
     id: 'pingtung', name: '屏東店', city: '屏東縣',
-    address: '屏東縣屏東市中正路 174 號', phone: '(08) 738-3456', hours: '8:00–18:00', closed: '週一公休',
+    address: '屏東縣屏東市中山路 174 號', phone: '(08) 738-3456', hours: '8:00–18:00', closed: '週一公休',
     text: '靠窗座位陽光充足，適合坐下來慢慢喝一杯。',
     images: [['images/store-pingtung.webp', '屏東店門口的白色戶外桌椅和植物'], ['images/store-pingtung-inside.webp', '屏東店店內，靠窗的白色圓桌']],
-    pin: [74.4, 69.9], pinLeft: true
+    map: ['images/map-pingtung.webp', '屏東店地圖，位於屏東市中山路，靠近自由路與勝利路', '14% 50%']
   }
 ];
 
