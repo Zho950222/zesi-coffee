@@ -150,7 +150,8 @@ zesi-coffee/
 | images/story.jpg | 首頁品牌精神配圖 |
 | images/roasting.jpg | 首頁門市與會員入口（.entry-wide，一張照片橫跨左右兩格，使用者選定）、關於澤思頁首 |
 | images/about-cup.webp | 關於澤思品牌故事配圖（使用者提供的咖啡杯照片，保留原背景、四周霧化，使用者覺得去背版太假；取代插畫 about-story.svg） |
-| images/member.webp | 會員專區頁首大圖（手沖濾杯，1920 寬） |
+| images/member.webp | 會員專區頁首大圖（手沖濾杯，向左加寬背景，讓濾杯小一點） |
+| images/guide-hero.webp | 產品導覽頁首大圖（story2-warm.jpg 向左加寬，讓咖啡豆和手小一點） |
 | images/news-hero.webp | 最新消息頁首大圖（手沖壺注水，與 menu-blend.webp 同一張原圖） |
 | images/news-cupping.webp | 最新消息「四款淺焙單品豆新上架」（杯測照片，使用者選定，取代包裝袋圖） |
 | images/store-hero.webp | 門市據點頁首大圖（與台南店店內同一張照片，裁成橫幅） |
@@ -158,7 +159,8 @@ zesi-coffee/
 | images/store-gangshan-inside.webp、store-tainan-inside.webp、store-pingtung-inside.webp | 門市店內照片 |
 | images/menu-blend.webp、images/menu-single.webp | 下拉選單「配方豆」「單品豆」圖（手沖照片，來源見 credits.md；使用者要求不用咖啡袋圖、不放生豆，並調亮以配合彩色包裝袋） |
 | images/menu-popular.webp | 下拉選單「人氣咖啡豆」圖（menu-beans.jpg 調亮版） |
-| images/menu-beans.jpg | 聯絡我們頁首大圖 |
+| images/contact-hero.webp | 聯絡我們頁首大圖（木桌上的信紙、筆與拿鐵，使用者選定） |
+| images/menu-beans.jpg | menu-popular.webp 的原圖 |
 | （待補，例如 videos/hero.mp4） | 首頁影片背景 |
 
 - 圖片尚未準備好時，AI 請使用明確標示的佔位圖路徑（例如 `images/placeholder.jpg`），並告訴我需要補哪些圖
