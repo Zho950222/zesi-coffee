@@ -50,6 +50,6 @@ function orderDetail(order) {
     ${order.gifts ? `<p class="order-line order-gift"><span>贈品：咖啡豆　半磅 (227G) × ${order.gifts}</span><span>免費</span></p>` : ''}
     <p class="order-line"><span>小計</span><span>${money(order.subtotal)}</span></p>
     ${order.discount ? `<p class="order-line"><span>${order.discountTitle}</span><span>− ${money(order.discount)}</span></p>` : ''}
-    <p class="order-line"><span>運費</span><span>${order.shipping ? money(order.shipping) : '免運費'}</span></p>
+    ${order.pickup ? '' : `<p class="order-line"><span>運費</span><span>${order.shipping ? money(order.shipping) : '免運費'}</span></p>`}
     <p class="order-line order-sum"><span>合計</span><span>${money(order.subtotal - order.discount + order.shipping)}</span></p>`;
 }

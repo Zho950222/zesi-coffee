@@ -204,13 +204,13 @@ zesi-coffee/
 - shop.html 研磨度（參考 Verve）：全豆／粗／中／細研磨，下拉選單樣式仿 Verve（.grind-select，白底用 --color-white），「有什麼不同？」會跳出說明視窗（.grind-guide，8 種沖煮器具，圖示為自行繪製的 SVG），選項在 js/shop.js 的 GRINDS；購物車裡可以直接改研磨度（.cart-grind-select），購物車把不同研磨度分開記錄（全豆為「a1」，其他為「a1|medium」）
 - 優惠活動是公開資訊，不放進會員個人資料（使用者決定）；統一放在 news.html 的「活動公告」卡片，進行中的優惠自動排最前面，已結束的排最後；不要另外做優惠專區，避免重複（使用者決定）
 - 優惠活動集中在 js/promo.js 的 OFFERS（每頁都要在 main.js 前面載入）：買 9 包送 1 包到 2027-01-31、買 3 包打 8 折到 2027-01-31、滿 2000 元免運費為長期（使用者決定，有變動再通知）；滿 3 包全部 8 折，每滿 9 包另外送 1 包且不影響金額，免運費以折扣後金額計算。到期自動停止；HTML 用 data-offer（結束就拿掉）與 data-offer-ended（結束才出現），NEWS 用 offer 與 after
-- 購物車與訂單的計算集中在 js/cart.js（shop、checkout、order 三頁共用，要在 data.js 後面載入）：研磨度 GRINDS、優惠計算、宅配運費 SHIPPING_FEE（100 元為草稿）
-- checkout.html（js/checkout.js）：從購物車「前往結帳」進入；取貨方式（宅配、門市自取免運費）、收件資料、付款方式；不填卡號，姓名、電話、地址只檢查不儲存；送出後清空購物車並顯示訂單編號與「此為專題展示，不會實際扣款」
+- 購物車與訂單的計算集中在 js/cart.js（shop、checkout、order 三頁共用，要在 data.js 後面載入）：研磨度 GRINDS、優惠計算、宅配運費 SHIPPING_FEE（100 元，已確認）
+- checkout.html（js/checkout.js）：從購物車「前往結帳」進入；取貨方式（宅配運費 100 元，使用者已確認；門市自取不收運費，畫面不寫「門市自取免運費」）、收件資料、付款方式；不填卡號，姓名、電話、地址只檢查不儲存；送出後清空購物車並顯示訂單編號與「此為專題展示，不會實際扣款」
 - order.html（js/order.js）：用訂單編號查詢；可查 MEMBER 的 3 筆示範訂單，以及同一個瀏覽器做過的結帳示範（localStorage「zesi-orders」，只記商品與金額，最多 10 筆）；入口在結帳完成頁、會員專區、聯絡我們的常見問題，不放主選單
 - stores.html：3 間虛構門市（高雄店、台南店、屏東店；地址、電話、時間由使用者提供），資料在 js/data.js 的 STORES，互動在 js/stores.js；版面參考 Verve（地區切換、左圖右文、圖片輪播），「地圖」按鈕開啟該店的地圖圖片 images/map-*.webp（使用者提供的截圖，加上門市標記）；每店 2 張照片 images/store-*.webp（外觀、店內，使用者提供的 Unsplash 照片，已去掉原店家招牌）
 - news.html 分成三個區塊（活動公告、新品上市、媒體報導），每區上方有次標，卡片不重複標分類（使用者決定）；上方分類可只看其中一區
 - news.html：8 則消息的資料在 js/data.js 的 NEWS（最新的放最上面），互動在 js/news.js；分類切換、點卡片開啟全文視窗（.news-dialog）；網址加 #代號 可直接開啟某一則（首頁三張消息卡使用）；內容與日期為草稿，媒體報導為虛構，不寫真實媒體名稱
-- member.html：互動在 js/member.js，示意資料在 js/data.js 的 MEMBER；登入輸入任何信箱密碼都會看到示範會員「林小澤」，註冊會看到新會員的空白畫面；註冊欄位為姓名、電子信箱、電話、地址、密碼（使用者決定）；不儲存任何填寫的資料，只用 sessionStorage 記住「正在看示範會員」；「再買一次」會把訂單商品放進購物車；點數規則（註冊 50 點、每 100 元 1 點、1 點折 1 元、生日月 2 倍）為草稿
+- member.html：互動在 js/member.js，示意資料在 js/data.js 的 MEMBER；登入輸入任何信箱密碼都會看到示範會員「林小澤」，註冊會看到新會員的空白畫面；註冊欄位為姓名、電子信箱、電話、地址、生日月份（選填）、密碼（使用者決定）；不儲存任何填寫的資料，只用 sessionStorage 記住「正在看示範會員」；「再買一次」會把訂單商品放進購物車；點數規則（註冊 50 點、每 100 元 1 點、1 點折 1 元、生日月 2 倍）為草稿
 - contact.html：表單互動在 js/contact.js（只檢查欄位，不送出、不儲存）；表單樣式 .form-field、.form-error、.form-notice 可給會員頁與結帳頁共用；問答用 .faq-item（details／summary）
 
 - 品牌名稱已定案為 ZESI Coffee Roasters／澤思咖啡（曾考慮 VERVE、Zest Coffee，因與現實品牌名稱相近而放棄）

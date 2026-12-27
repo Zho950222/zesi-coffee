@@ -10,14 +10,16 @@ $('#k-store').insertAdjacentHTML('beforeend', STORES.map((s) => `<option value="
 
 // ---------- 訂單內容：換取貨方式時，運費會重新計算 ----------
 function currentOrder() {
-  const isFree = chosen('delivery') === 'store' || (FREE_SHIPPING > 0 && summary.total >= FREE_SHIPPING);
+  const isStore = chosen('delivery') === 'store';
+  const isFree = isStore || (FREE_SHIPPING > 0 && summary.total >= FREE_SHIPPING);
   return {
     items: summary.items.map(({ id, grind, qty }) => ({ id, grind, qty })),
     subtotal: summary.subtotal,
     discount: summary.subtotal - summary.total,
     discountTitle: DISCOUNT.title ?? '',
     gifts: summary.gifts,
-    shipping: isFree ? 0 : SHIPPING_FEE
+    shipping: isFree ? 0 : SHIPPING_FEE,
+    pickup: isStore   // 門市自取：明細不顯示運費那一行
   };
 }
 function showOrder() {
