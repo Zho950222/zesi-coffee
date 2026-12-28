@@ -19,8 +19,8 @@
   --bag-white: #F6F4F0;
   --bag-black: #262524;
   --color-olive: #666D57;
-  --color-popular: #C42226;   /* 人氣文字，同人氣圖示 */
-  --color-new: #1B6E33;       /* 新品文字，比新品圖示深，在米色背景上才清楚 */
+  --color-popular: #C8161D;   /* 人氣文字，同人氣圖示 */
+  --color-new: #0B7D2E;       /* 新品文字，比新品圖示深，在米色背景上才清楚 */
 
   /* 由主色調出的淡色 */
   --color-line: color-mix(in srgb, var(--color-earth) 22%, transparent);
@@ -661,8 +661,8 @@ section[aria-labelledby="story-title"] .section-title { text-align: left; }
 .guide-row .g-roast, .guide-row .g-mouth { display: none; }
 .guide-row .g-origin::after { content: attr(data-more); }   /* 手機：產地｜烘焙度｜口感 排成一行 */
 .guide-row .g-tag:empty { display: none; }
-.is-popular { color: var(--color-popular); }
-.is-new { color: var(--color-new); }
+.is-popular { color: var(--color-popular); font-weight: 700; }
+.is-new { color: var(--color-new); font-weight: 700; }
 @media (min-width: 1024px) {
   .guide-table { table-layout: fixed; }
   .guide-table tbody { display: table-row-group; }
