@@ -129,7 +129,7 @@ const NEWS = [
   },
   {
     id: 'decaf', type: '新品上市', date: '2026.10.18', title: '晚上也能喝：瑞士水無咖啡因',
-    image: ['images/news-decaf.webp', '俯瞰手沖濾杯，咖啡粉正在冒泡'],
+    image: ['images/news-decaf.webp', '桌上一杯冒著熱氣的黑咖啡', '50% 35%'],
     summary: '「秘境」配方豆，口感細膩似甜點。',
     text: ['喜歡咖啡，又怕晚上睡不著嗎？「秘境瑞士水無咖啡因」是為你準備的配方豆。', '「瑞士水」是用水去除咖啡因的處理方式，不使用化學溶劑。', '喝起來有杏仁、蜂蜜和可樂的風味，口感細膩，像在吃甜點。'],
     link: ['shop.html?category=blend', '看配方豆']

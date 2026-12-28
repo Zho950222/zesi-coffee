@@ -5,11 +5,14 @@
 | 檔案 | 用途 | 攝影師 | 網址 |
 |---|---|---|---|
 | images/hero.jpg（首頁大圖用提亮並用同張照片的咖啡豆向右加寬的 hero-wide.webp） | 首頁大圖、關於澤思配圖 | Tim Mossholder（待確認） | https://unsplash.com/photos/coffee-roasting-in-playa-del-carmen-YC6RVdoTtIk |
-| images/roasting.jpg | 烘豆配圖 | Yanapi Senaud（待確認） | https://unsplash.com/photos/person-pouring-coffee-beans-on-a-machine-6HR8vpjYUHo |
+| images/roasting.jpg、images/about-hero.webp（拉遠、兩側霧化） | 烘豆配圖、關於澤思頁首 | Yanapi Senaud（待確認） | https://unsplash.com/photos/person-pouring-coffee-beans-on-a-machine-6HR8vpjYUHo |
 | images/story2.jpg（網站使用調暖色後的 story2-warm.jpg，與向左加寬的 guide-hero.webp） | 首頁配圖、產品導覽頁首 | Milo Miloezger | https://unsplash.com/photos/coffee-beans-on-gray-steel-wok-rKYRJu0n06Y |
 | images/menu-beans.jpg（下拉選單用調亮後的 menu-popular.webp） | 下拉選單：人氣咖啡豆 | Tina Guina | https://unsplash.com/photos/shallow-focus-photography-of-coffee-beans-in-sack-obV_LM0KjxY |
-| images/menu-blend.webp、images/news-hero.webp（裁切、調亮） | 下拉選單：配方豆、最新消息頁首 | Karl Fredrickson | https://unsplash.com/photos/person-filling-glass-container-TYIzeCiZ_60 |
-| images/menu-single.webp、images/news-decaf.webp、images/member.webp（裁切、調亮） | 下拉選單：單品豆、最新消息：無咖啡因、會員專區頁首 | Szymon Satora | https://unsplash.com/photos/a-cup-of-coffee-with-a-dog-on-it-ygAeDaLKJe4 |
+| images/news-hero.webp（左右翻轉、兩側加寬） | 最新消息頁首 | yusefturin | https://unsplash.com/photos/a-cup-of-coffee-surrounded-by-coffee-beans-G4Zf0ThPDH4 |
+| images/menu-blend.webp（裁切、調成米白） | 下拉選單：配方豆 | Joshua Michaels（帳號 mistrjosh） | https://unsplash.com/photos/a-white-cup-filled-with-coffee-beans-on-top-of-a-table-TbqCtSzaRKE |
+| images/member.webp（向左加寬） | 會員專區頁首 | Karl Chor（檔名 karl-chor-UvWlksgZGPE） | https://unsplash.com/photos/UvWlksgZGPE |
+| images/news-decaf.webp（裁切、調亮） | 最新消息：無咖啡因 | Pariwat Pannium（檔名 pariwat-pannium-lKQFFWoCjr8） | https://unsplash.com/photos/lKQFFWoCjr8 |
+| images/menu-single.webp（裁切、調亮） | 下拉選單：單品豆 | Szymon Satora | https://unsplash.com/photos/a-cup-of-coffee-with-a-dog-on-it-ygAeDaLKJe4 |
 | images/about-cup.webp（四周霧化、調亮調暖） | 關於澤思：品牌故事 | Boshoku | https://unsplash.com/photos/I2ym5vP0PfA |
 | images/news-happy-new-year.webp（裁切、調亮） | 最新消息：新年活動 | Vika Fleysher | https://unsplash.com/photos/Ng33qklRk-g |
 | images/news-sale.webp（四周補寬背景） | 最新消息：16 款咖啡豆與優惠 | Tamanna Rumee | https://unsplash.com/photos/R4viFLEqOWU |

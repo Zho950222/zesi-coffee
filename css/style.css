@@ -593,12 +593,13 @@ img.mega-img { width: 100%; height: 220px; object-fit: cover; }
 
 /* ---------- 關於澤思 ---------- */
 .hero-short { min-height: 42vh; }
+.hero-about .hero-img { object-position: 50% 62%; }
 .hero-guide .hero-img { object-position: 76% 27%; }
 .hero-contact .hero-img { object-position: 45% 63.5%; }
 /* 桌面版只加深標題後方，筆記本和咖啡保持明亮；手機版標題在圖的下方，由下往上加深 */
-.hero-contact::after, .hero-guide::after { background: linear-gradient(to top, color-mix(in srgb, var(--color-roast) 92%, transparent) 25%, color-mix(in srgb, var(--color-roast) 45%, transparent) 50%, transparent 75%); }
+.hero-contact::after, .hero-guide::after, .hero-about::after { background: linear-gradient(to top, color-mix(in srgb, var(--color-roast) 92%, transparent) 25%, color-mix(in srgb, var(--color-roast) 45%, transparent) 50%, transparent 75%); }
 @media (max-width: 767px) { .hero-contact .hero-img { transform: scale(1.5); transform-origin: 72% 94%; } }
-@media (min-width: 768px) { .hero-contact::after, .hero-guide::after { background: linear-gradient(to right, color-mix(in srgb, var(--color-roast) 72%, transparent), color-mix(in srgb, var(--color-roast) 55%, transparent) 22%, transparent 42%); } }
+@media (min-width: 768px) { .hero-contact::after, .hero-guide::after, .hero-about::after { background: linear-gradient(to right, color-mix(in srgb, var(--color-roast) 72%, transparent), color-mix(in srgb, var(--color-roast) 55%, transparent) 22%, transparent 42%); } }
 /* 門市據點頁首：只壓暗左下角文字後方，照片其他地方保持明亮 */
 .hero-stores .hero-img { object-position: 50% 66%; }
 .hero-stores::after, .hero-news::after, .hero-member::after { background: linear-gradient(to right, color-mix(in srgb, var(--color-roast) 78%, transparent), color-mix(in srgb, var(--color-roast) 60%, transparent) 35%, transparent 75%); }
@@ -942,7 +943,10 @@ section[aria-labelledby="story-title"] .section-title { text-align: left; }
 }
 
 /* ---------- 最新消息 ---------- */
-.hero-news .hero-img { object-position: 50% 14%; }
+.hero-news .hero-img { object-position: 57% 60%; }
+/* 照片背景已做成由右到左的漸層，只需輕輕加深標題後方 */
+.hero-news::after { background: linear-gradient(to right, color-mix(in srgb, var(--color-roast) 24%, transparent), transparent 50%); }
+@media (max-width: 767px) { .hero-news::after { background: linear-gradient(to right, color-mix(in srgb, var(--color-roast) 48%, transparent), color-mix(in srgb, var(--color-roast) 42%, transparent) 40%, transparent 75%); } }
 .news-grid { display: grid; gap: 48px 32px; }
 .news-item { position: relative; }
 /* 分類區塊：次標加底線，區塊之間拉開距離 */
@@ -989,8 +993,8 @@ section[aria-labelledby="story-title"] .section-title { text-align: left; }
 @media (prefers-reduced-motion: reduce) { .news-pic img { transition: none; } .news-item:hover .news-pic img { transform: none; } }
 
 /* ---------- 會員專區 ---------- */
-.hero-member .hero-img { object-position: 74% 24%; }
-@media (max-width: 767px) { .hero-member .hero-img { object-position: 60% 24%; } }
+.hero-member .hero-img { object-position: 70% 90%; }
+@media (max-width: 767px) { .hero-member .hero-img { object-position: 68% 90%; } }
 .member-layout { display: grid; gap: 48px; }
 .member-layout h2 { font-size: 1.6rem; margin: 0; }
 .member-tabs { justify-content: flex-start; margin-bottom: 24px; }
